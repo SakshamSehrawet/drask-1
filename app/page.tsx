@@ -133,12 +133,16 @@ export default function Home() {
   /* ---------------- Render ---------------- */
 
   return (
-    <main className="relative h-screen w-full overflow-hidden bg-background">
+    <main className="relative h-screen w-full overflow-hidden"
+    style={{
+            background:
+              "radial-gradient(circle at 20% 20%, rgba(0, 141, 155, 0.75), transparent 60%), radial-gradient(circle at 80% 30%, rgba(0, 185, 227, 0.75), transparent 65%), radial-gradient(circle at 50% 80%, rgba(0, 138, 211, 0.75), transparent 70%)",
+          }}>
       <CustomCursor />
       <GrainOverlay />
 
       {/* ---------- Shader background ---------- */}
-      <div
+      {/* <div
         ref={shaderContainerRef}
         className={`fixed inset-0 z-0 transition-all duration-1000 ${
           isLoaded
@@ -177,7 +181,7 @@ export default function Home() {
           />{" "}
         </Shader>
         <div className="absolute inset-0 bg-black/15" />
-      </div>
+      </div> */}
 
       {/* ---------- NAV ---------- */}
       <Navbar

@@ -8,7 +8,7 @@ import { doctorInfo } from "@/lib/content";
 export default function BusinessCard() {
   const [rotation, setRotation] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -23,10 +23,7 @@ export default function BusinessCard() {
   return (
     <div className="flex flex-col items-center">
       {/* 3D Scene */}
-      <div
-        className="relative"
-        style={{ perspective: "1000px" }}
-      >
+      <div className="relative" style={{ perspective: "1000px" }}>
         <div
           className="
             relative cursor-pointer
@@ -108,8 +105,15 @@ export default function BusinessCard() {
       </div>
 
       {/* Instructions */}
-      <div className="mt-4 sm:mt-6 text-[10px] sm:text-xs font-mono text-white/40 text-center">
-        Tap to {isPaused ? "resume" : "pause"} · Hover slows on desktop
+      <div
+        className={`
+    mt-4 sm:mt-6
+    text-[10px] sm:text-xs font-mono text-white/40 text-center
+    transition-opacity duration-300
+    ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"}
+  `}
+      >
+        Tap to {isPaused ? "flip" : "pause"} · Hover slows on desktop
       </div>
     </div>
   );
