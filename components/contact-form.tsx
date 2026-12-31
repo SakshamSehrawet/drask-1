@@ -38,8 +38,8 @@ const FIELD_ORDER: Record<InquiryType, InquiryField[]> = {
   hospital: ["hospitalName", "phone", "email", "message", "consent"],
 }
 
-const INPUT_CLASS = "h-12 text-base md:text-base"
-const TEXTAREA_CLASS = "min-h-32 text-base md:text-base"
+const INPUT_CLASS = "h-11 text-base md:h-12 md:text-base"
+const TEXTAREA_CLASS = "min-h-24 text-base md:min-h-32 md:text-base"
 
 export function ContactForm() {
   const { t } = useLocale()
@@ -160,7 +160,7 @@ export function ContactForm() {
       <form
         noValidate
         onSubmit={(event) => handleSubmit(event, type)}
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4 md:gap-5"
       >
         {status === "success" ? (
           <div
@@ -370,7 +370,7 @@ export function ContactForm() {
   }
 
   return (
-    <Tabs value={tab} onValueChange={changeTab} className="gap-6">
+    <Tabs value={tab} onValueChange={changeTab} className="gap-4 md:gap-6">
       <TabsList
         aria-label={t.contact.tabsLabel}
         className="h-auto w-full justify-start gap-1 rounded-lg border border-border bg-background p-1"

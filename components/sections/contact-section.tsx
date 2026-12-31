@@ -13,18 +13,18 @@ export function ContactSection({
 }) {
   return (
     <section id="contact" className="scroll-mt-24 bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 md:px-8 md:py-24">
         <h2 className="font-serif text-3xl text-foreground md:text-4xl">
           {t.contact.heading}
         </h2>
-        <p className="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">
+        <p className="mt-2 max-w-2xl text-pretty text-base text-muted-foreground md:mt-3 md:text-lg">
           {t.contact.intro}
         </p>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div>
+        <div className="mt-6 grid gap-10 lg:mt-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div className="order-2 lg:order-1">
             <h3 className="font-serif text-2xl text-foreground">{t.contact.detailsHeading}</h3>
-            <dl className="mt-5 flex flex-col gap-5">
+            <dl className="mt-4 flex flex-col gap-4 md:mt-5 md:gap-5">
               {contact.phone ? (
                 <div>
                   <dt className="text-base text-muted-foreground">{t.actions.callNow}</dt>
@@ -95,7 +95,9 @@ export function ContactSection({
             </dl>
           </div>
 
-          <ContactForm />
+          <div className="order-1 lg:order-2">
+            <ContactForm />
+          </div>
         </div>
       </div>
     </section>
