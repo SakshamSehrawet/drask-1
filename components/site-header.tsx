@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Mail, Menu, MessageCircle, Phone } from "lucide-react"
+import { Menu, MessageCircle, Phone } from "lucide-react"
 
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLocale } from "@/components/locale-provider"
@@ -33,14 +33,26 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 md:h-20 md:px-8">
-        <a href="#top" className="flex min-w-0 flex-col justify-center rounded-md py-1">
-          <span className="font-serif text-base font-semibold leading-snug text-foreground md:whitespace-nowrap md:text-lg">
+        <div className="flex min-w-0 flex-col justify-center py-1">
+          <a
+            href="#top"
+            className="w-fit rounded-md font-serif text-sm font-semibold leading-snug text-foreground sm:text-base md:whitespace-nowrap md:text-lg"
+          >
             {t.hero.name}
-          </span>
-          <span className="hidden text-sm leading-tight text-muted-foreground sm:block md:whitespace-nowrap">
+          </a>
+          {contact.phone ? (
+            <a
+              href={contact.phone.href}
+              aria-label={`${t.actions.callNow}: ${contact.phone.display}`}
+              className="w-fit rounded-md text-sm font-semibold leading-tight text-teal underline-offset-4 hover:underline md:hidden"
+            >
+              {contact.phone.display}
+            </a>
+          ) : null}
+          <span className="hidden text-sm leading-tight text-muted-foreground md:block md:whitespace-nowrap">
             {t.header.subtitle}
           </span>
-        </a>
+        </div>
 
         <nav aria-label={t.nav.primary} className="hidden shrink-0 items-center gap-0.5 xl:flex">
           {links.map((link) => (
@@ -58,19 +70,14 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
           {/* Fixed-width actions keep the language toggle in the same spot in both languages. */}
           <div className="hidden items-center gap-2 md:flex">
             {contact.phone ? (
-              <Button asChild variant="accent" size="sm" className="min-w-[7.25rem]">
+              <Button asChild variant="accent" size="sm" className="min-w-[7.25rem] whitespace-nowrap">
                 <a href={contact.phone.href}>
                   <Phone aria-hidden="true" />
-                  {t.actions.call}
+                  {t.actions.callNow}
+                  <span>· {contact.phone.display}</span>
                 </a>
               </Button>
             ) : null}
-            <Button asChild variant="accent" size="sm" className="min-w-[8.25rem]">
-              <a href="#contact">
-                <Mail aria-hidden="true" />
-                {t.actions.contact}
-              </a>
-            </Button>
           </div>
 
           <LanguageToggle />
@@ -115,7 +122,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                     <Button asChild variant="accent" size="lg">
                       <a href={contact.phone.href}>
                         <Phone aria-hidden="true" />
-                        {t.actions.call} · {contact.phone.display}
+                        {t.actions.callNow} · {contact.phone.display}
                       </a>
                     </Button>
                   ) : null}
@@ -128,14 +135,6 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                       </a>
                     </Button>
                   ) : null}
-                  <SheetClose asChild>
-                    <Button asChild variant="accent" size="lg">
-                      <a href="#contact">
-                        <Mail aria-hidden="true" />
-                        {t.actions.contact}
-                      </a>
-                    </Button>
-                  </SheetClose>
                 </div>
               </div>
             </SheetContent>

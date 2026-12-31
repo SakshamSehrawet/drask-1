@@ -52,7 +52,11 @@ function toAddress(value: string): string | null {
   return value.length >= 8 && !value.includes("[") ? value : null
 }
 
-const phoneRaw = cleanEnvValue(raw("PHONE"))
+const DEFAULT_PHONE = "+91 98875 10709"
+const DEFAULT_ADDRESS =
+  "Ravindra Hospital, Dayanand Colony, New Model Town Extension, New Model Town, Hisar, Haryana 125001"
+
+const phoneRaw = cleanEnvValue(raw("PHONE")) || DEFAULT_PHONE
 const whatsappRaw = cleanEnvValue(raw("WHATSAPP"))
 const phone = toPhoneLink(phoneRaw, "tel")
 // WHATSAPP can still be an unconfirmed placeholder; fall back to the clinic phone number.
@@ -60,7 +64,7 @@ const whatsapp = toPhoneLink(whatsappRaw, "whatsapp") ?? toPhoneLink(phoneRaw, "
 const email = toEmail(cleanEnvValue(raw("EMAIL")))
 const bookingUrl = toHttpsUrl(cleanEnvValue(raw("BOOKING_URL")))
 const experience = toExperience(cleanEnvValue(raw("EXPERIENCE")))
-const address = toAddress(cleanEnvValue(raw("ADDRESS")))
+const address = toAddress(cleanEnvValue(raw("ADDRESS"))) ?? DEFAULT_ADDRESS
 
 export const contact: PublicContact = {
   phone,

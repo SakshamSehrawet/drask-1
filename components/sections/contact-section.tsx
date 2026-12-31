@@ -27,7 +27,7 @@ export function ContactSection({
             <dl className="mt-5 flex flex-col gap-5">
               {contact.phone ? (
                 <div>
-                  <dt className="text-base text-muted-foreground">{t.actions.call}</dt>
+                  <dt className="text-base text-muted-foreground">{t.actions.callNow}</dt>
                   <dd className="mt-0.5">
                     <a
                       href={contact.phone.href}
@@ -52,6 +52,23 @@ export function ContactSection({
                   </dd>
                 </div>
               ) : null}
+              <div>
+                <dt className="text-base text-muted-foreground">
+                  {t.appointments.hoursHeading}
+                </dt>
+                <dd className="mt-0.5 flex flex-col gap-0.5 text-base text-foreground">
+                  <p>
+                    {t.appointments.weekdays}:{" "}
+                    <span className="font-semibold">{t.appointments.weekdayHours}</span>
+                  </p>
+                  <p>
+                    {t.appointments.sunday}:{" "}
+                    <span className="font-semibold text-teal">
+                      {t.appointments.sundayHours}
+                    </span>
+                  </p>
+                </dd>
+              </div>
               {contact.email ? (
                 <div>
                   <dt className="text-base text-muted-foreground">{t.contact.form.email}</dt>
@@ -67,10 +84,12 @@ export function ContactSection({
               ) : null}
               <div>
                 <dt className="text-base text-muted-foreground">{t.appointments.addressLabel}</dt>
-                <dd className="mt-0.5 text-base text-foreground">
-                  {hospital.name}
-                  <br />
-                  {contact.address ?? hospital.city}
+                <dd className="mt-0.5">
+                  <address className="text-base not-italic text-foreground">
+                    {hospital.name}
+                    <br />
+                    {contact.address ?? hospital.city}
+                  </address>
                 </dd>
               </div>
             </dl>

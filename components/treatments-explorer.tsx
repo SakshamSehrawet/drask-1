@@ -10,7 +10,7 @@ import { useMediaQuery } from "@/hooks/use-media-query"
 import type { Dictionary } from "@/lib/translations"
 import { cn } from "@/lib/utils"
 
-type GroupId = OrganId | "hernia" | "others"
+type GroupId = OrganId | "hernia"
 type Group = Dictionary["treatments"]["groups"][GroupId]
 type TreatmentsLabels = Dictionary["treatments"]
 
@@ -22,9 +22,6 @@ const GROUP_ORDER: GroupId[] = [
   "colorectal",
   "hernia",
 ]
-
-/** Conditions that are not depicted in the organ schematic get their own buttons under it. */
-const DIAGRAM_EXTRAS: GroupId[] = ["hernia", "others"]
 
 /**
  * Below lg the diagram fills the screen on its own, so the explanation opens in a bottom
@@ -77,8 +74,7 @@ export function TreatmentsExplorer() {
   const [sheetOpen, setSheetOpen] = useState(false)
   const isCompact = useMediaQuery(COMPACT_QUERY)
   const group = t.treatments.groups[selected]
-  const diagramSelection =
-    selected === "hernia" || selected === "others" ? null : selected
+  const diagramSelection = selected === "hernia" ? null : selected
   const sheetVisible = isCompact && sheetOpen
   const controlsId = sheetVisible ? "treatments-sheet" : isCompact ? undefined : "treatments-detail"
 
@@ -88,7 +84,7 @@ export function TreatmentsExplorer() {
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
       <div>
         <p id="diagram-hint" className="text-pretty text-base text-muted-foreground">
           {t.treatments.diagramHint}
@@ -100,12 +96,13 @@ export function TreatmentsExplorer() {
             labels={t.treatments}
           />
         </div>
+
         <div
           role="group"
-          aria-label={t.treatments.diagramMoreLabel}
-          className="mt-4 flex flex-wrap items-center justify-center gap-2"
+          aria-label={t.treatments.listLabel}
+          className="mt-5 flex flex-wrap justify-center gap-2 lg:hidden"
         >
-          {DIAGRAM_EXTRAS.map((id) => {
+          {GROUP_ORDER.map((id) => {
             const active = selected === id
             return (
               <button
@@ -128,14 +125,14 @@ export function TreatmentsExplorer() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="hidden flex-col gap-6 lg:flex">
         <div>
           <h3 id="treatments-list-label" className="sr-only">
             {t.treatments.listLabel}
           </h3>
           <ul
             aria-labelledby="treatments-list-label"
-            className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3"
+            className="grid auto-rows-fr grid-cols-3 gap-2"
           >
             {GROUP_ORDER.map((id) => {
               const active = selected === id
@@ -165,7 +162,7 @@ export function TreatmentsExplorer() {
           id="treatments-detail"
           aria-live="polite"
           aria-atomic="true"
-          className="hidden rounded-lg border border-border bg-surface p-5 md:p-6 lg:block"
+          className="rounded-lg border border-border bg-surface p-5 md:p-6"
         >
           <h3 className="font-serif text-2xl text-foreground">{group.name}</h3>
           <TreatmentDetail group={group} labels={t.treatments} className="mt-4 gap-4" />

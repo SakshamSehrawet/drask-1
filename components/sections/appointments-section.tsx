@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react"
+import { MapPin, Phone } from "lucide-react"
 
 import { LazyMap } from "@/components/lazy-map"
 import { Button } from "@/components/ui/button"
@@ -77,17 +77,11 @@ export function AppointmentsSection({
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
-                <a href="#contact">
-                  <Mail aria-hidden="true" />
-                  {t.actions.contact}
-                </a>
-              </Button>
               {contact.phone ? (
                 <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
                   <a href={contact.phone.href}>
                     <Phone aria-hidden="true" />
-                    {t.actions.call}
+                    {t.actions.callNow}
                   </a>
                 </Button>
               ) : null}

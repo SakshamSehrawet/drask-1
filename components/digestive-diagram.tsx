@@ -66,69 +66,109 @@ export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagra
 
   return (
     <svg
-      viewBox="0 0 360 460"
+      viewBox="0 0 390 540"
       role="group"
       aria-label={labels.diagramLabel}
       data-selection={selected ?? "none"}
-      className="digestive-diagram h-auto w-full max-w-[300px] md:max-w-[360px]"
+      className="digestive-diagram h-auto w-full max-w-[440px]"
     >
-      <path className="diagram-torso" d={TORSO_PATH} />
+      <g transform="translate(15 38)">
+        <path className="diagram-torso" d={TORSO_PATH} />
 
-      {/* Liver is shown for orientation only; it is not one of the treatment groups. */}
-      <g aria-hidden="true">
-        <path className="organ-context" d={LIVER_PATH} />
-        <path className="organ-context-line" d="M 110 96 C 138 84 170 84 192 96" />
+        {/* Liver is shown for orientation only; it is not one of the treatment groups. */}
+        <g aria-hidden="true">
+          <path className="organ-context" d={LIVER_PATH} />
+          <path className="organ-context-line" d="M 110 96 C 138 84 170 84 192 96" />
+        </g>
+
+        {/* Gallbladder */}
+        <g {...organProps("gallbladder")}>
+          <title>{labels.groups.gallbladder.name}</title>
+          <path className="organ-hit organ-hit-sm" d={GALLBLADDER_PATH} />
+          <path className="organ-fill" d={GALLBLADDER_PATH} />
+          <path className="organ-line" d="M 138 162 C 146 170 154 176 160 182" />
+          <path className="organ-line" d="M 160 182 C 166 190 168 198 170 206" />
+        </g>
+
+        {/* Food pipe and stomach */}
+        <g {...organProps("upper")}>
+          <title>{labels.groups.upper.name}</title>
+          <rect className="organ-fill" x="171" y="10" width="18" height="88" rx="9" />
+          <path className="organ-line organ-dash" d="M 180 18 L 180 82" />
+          <path className="organ-fill" d={STOMACH_PATH} />
+          <path className="organ-line" d="M 200 100 C 214 94 230 98 240 110" />
+          <path className="organ-line" d="M 204 136 C 218 128 232 130 242 138" />
+          <path className="organ-line" d="M 196 152 C 210 146 226 148 238 154" />
+        </g>
+
+        {/* Pancreas */}
+        <g {...organProps("pancreas")}>
+          <title>{labels.groups.pancreas.name}</title>
+          <path className="organ-hit organ-hit-sm" d={PANCREAS_PATH} />
+          <path className="organ-fill" d={PANCREAS_PATH} />
+          <path
+            className="organ-line organ-dash"
+            d="M 152 188 C 178 194 214 192 242 184 C 258 180 270 178 280 178"
+          />
+        </g>
+
+        {/* Small intestine and appendix */}
+        <g {...organProps("small")}>
+          <title>{labels.groups.small.name}</title>
+          <path className="organ-hit organ-hit-sm" d={DUODENUM_PATH} />
+          <path className="organ-tube organ-tube-sm" d={DUODENUM_PATH} />
+          <path className="organ-hit organ-hit-sm" d={SMALL_BOWEL_PATH} />
+          <path className="organ-tube organ-tube-sm" d={SMALL_BOWEL_PATH} />
+          <rect className="organ-hit-fill" x="112" y="228" width="138" height="108" />
+          <path className="organ-hit organ-hit-sm" d={APPENDIX_PATH} />
+          <path className="organ-fill" d={APPENDIX_PATH} />
+        </g>
+
+        {/* Colon and rectum */}
+        <g {...organProps("colorectal")}>
+          <title>{labels.groups.colorectal.name}</title>
+          <path className="organ-hit" d={COLON_PATH} />
+          <path className="organ-tube" d={COLON_PATH} />
+          <path className="organ-line organ-dash" d={COLON_PATH} />
+        </g>
       </g>
 
-      {/* Gallbladder */}
-      <g {...organProps("gallbladder")}>
-        <title>{labels.groups.gallbladder.name}</title>
-        <path className="organ-hit organ-hit-sm" d={GALLBLADDER_PATH} />
-        <path className="organ-fill" d={GALLBLADDER_PATH} />
-        <path className="organ-line" d="M 138 162 C 146 170 154 176 160 182" />
-        <path className="organ-line" d="M 160 182 C 166 190 168 198 170 206" />
-      </g>
+      <g aria-hidden="true" className="diagram-labels">
+        <text className="diagram-label" x="8" y="24">
+          {labels.groups.gallbladder.name}
+        </text>
+        <path className="diagram-leader" d="M 99 18 L 143 168" />
+        <circle className="diagram-leader-dot" cx="143" cy="168" r="2.5" />
 
-      {/* Food pipe and stomach */}
-      <g {...organProps("upper")}>
-        <title>{labels.groups.upper.name}</title>
-        <rect className="organ-fill" x="171" y="10" width="18" height="88" rx="9" />
-        <path className="organ-line organ-dash" d="M 180 18 L 180 82" />
-        <path className="organ-fill" d={STOMACH_PATH} />
-        <path className="organ-line" d="M 200 100 C 214 94 230 98 240 110" />
-        <path className="organ-line" d="M 204 136 C 218 128 232 130 242 138" />
-        <path className="organ-line" d="M 196 152 C 210 146 226 148 238 154" />
-      </g>
+        <text className="diagram-label" x="8" y="47">
+          {labels.liverLabel}
+        </text>
+        <path className="diagram-leader" d="M 50 42 L 100 104" />
+        <circle className="diagram-leader-dot" cx="100" cy="104" r="2.5" />
 
-      {/* Pancreas */}
-      <g {...organProps("pancreas")}>
-        <title>{labels.groups.pancreas.name}</title>
-        <path className="organ-hit organ-hit-sm" d={PANCREAS_PATH} />
-        <path className="organ-fill" d={PANCREAS_PATH} />
-        <path
-          className="organ-line organ-dash"
-          d="M 152 188 C 178 194 214 192 242 184 C 258 180 270 178 280 178"
-        />
-      </g>
+        <text className="diagram-label" x="226" y="24">
+          {labels.groups.upper.name}
+        </text>
+        <path className="diagram-leader" d="M 222 20 L 206 56" />
+        <circle className="diagram-leader-dot" cx="204" cy="58" r="2.5" />
 
-      {/* Small intestine and appendix */}
-      <g {...organProps("small")}>
-        <title>{labels.groups.small.name}</title>
-        <path className="organ-hit organ-hit-sm" d={DUODENUM_PATH} />
-        <path className="organ-tube organ-tube-sm" d={DUODENUM_PATH} />
-        <path className="organ-hit organ-hit-sm" d={SMALL_BOWEL_PATH} />
-        <path className="organ-tube organ-tube-sm" d={SMALL_BOWEL_PATH} />
-        <rect className="organ-hit-fill" x="112" y="228" width="138" height="108" />
-        <path className="organ-hit organ-hit-sm" d={APPENDIX_PATH} />
-        <path className="organ-fill" d={APPENDIX_PATH} />
-      </g>
+        <text className="diagram-label" x="386" y="222" textAnchor="end">
+          {labels.groups.pancreas.name}
+        </text>
+        <path className="diagram-leader" d="M 300 220 L 315 220" />
+        <circle className="diagram-leader-dot" cx="300" cy="220" r="2.5" />
 
-      {/* Colon and rectum */}
-      <g {...organProps("colorectal")}>
-        <title>{labels.groups.colorectal.name}</title>
-        <path className="organ-hit" d={COLON_PATH} />
-        <path className="organ-tube" d={COLON_PATH} />
-        <path className="organ-line organ-dash" d={COLON_PATH} />
+        <text className="diagram-label" x="8" y="522">
+          {labels.groups.small.name}
+        </text>
+        <path className="diagram-leader" d="M 208 514 L 115 380" />
+        <circle className="diagram-leader-dot" cx="115" cy="380" r="2.5" />
+
+        <text className="diagram-label" x="386" y="522" textAnchor="end">
+          {labels.groups.colorectal.name}
+        </text>
+        <path className="diagram-leader" d="M 271 512 L 277 344" />
+        <circle className="diagram-leader-dot" cx="277" cy="344" r="2.5" />
       </g>
     </svg>
   )
