@@ -1,158 +1,237 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --background: oklch(0.12 0 0);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.15 0 0);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0 0);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.60 0.16 238);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.25 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.68 0.18 45);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.25 0 0);
-  --input: oklch(0.25 0 0);
-  --ring: oklch(0.65 0.22 250);
-  --chart-1: oklch(0.60 0.16 238);
-  --chart-2: oklch(0.71 0.17 215);
-  --chart-3: oklch(0.6 0.15 280);
-  --chart-4: oklch(0.7 0.2 30);
-  --chart-5: oklch(0.55 0.18 200);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --customdark: oklch(0.60 0.16 238);
-  --customlight: oklch(0.71 0.17 215);
-}
-
-.dark {
-  --background: oklch(0.12 0 0);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.15 0 0);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0 0);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.60 0.16 238);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.25 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.68 0.18 45);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.25 0 0);
-  --input: oklch(0.25 0 0);
-  --ring: oklch(0.65 0.22 250);
-  --chart-1: oklch(0.60 0.16 238);
-  --chart-2: oklch(0.71 0.17 215);
-  --chart-3: oklch(0.6 0.15 280);
-  --chart-4: oklch(0.7 0.2 30);
-  --chart-5: oklch(0.55 0.18 200);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
-  --customdark: oklch(0.60 0.16 238);
-  --customlight: oklch(0.71 0.17 215);
-}
+/* The site is always light; tie dark: variants to a class that is never set. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  /* Palette: white, pale surface, deep teal, ink, secondary ink, accent orange */
+  --color-background: #ffffff;
+  --color-surface: #f3f8f8;
+  --color-foreground: #14232b;
+  --color-muted: #f3f8f8;
+  --color-muted-foreground: #4a5d66;
+  --color-primary: #0b4f5c;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f3f8f8;
+  --color-secondary-foreground: #14232b;
+  --color-teal: #0b4f5c;
+  --color-teal-dark: #083c46;
+  --color-accent: #b45309;
+  --color-accent-hover: #92400e;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #b42318;
+  --color-danger: #b42318;
+  --color-border: #d5e0e2;
+  --color-input: #7c9197;
+  --color-ring: #0b4f5c;
+  --color-whatsapp: #128c7e;
+  --color-whatsapp-hover: #0e6f64;
+  --color-whatsapp-foreground: #ffffff;
+  --color-card: #ffffff;
+  --color-card-foreground: #14232b;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #14232b;
+
+  --font-sans: var(--font-source-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-devanagari), ui-serif, Georgia, serif;
+
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.4375rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.15;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1.05;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  @media (pointer: fine) {
-    * {
-      cursor: none;
-    }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
 
-  [data-scroll-container] {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
-  section {
-    transform: translateZ(0);
-    will-change: transform;
-    contain: layout style paint;
+  ::selection {
+    background-color: var(--color-teal);
+    color: #ffffff;
   }
 
-  button {
-    transform: translateZ(0);
-    backface-visibility: hidden;
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+/* Kept outside layers so it wins over utility outline/ring resets on the teal sections */
+.on-teal :focus-visible {
+  outline-color: var(--color-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  input:focus,
-  textarea:focus {
-    scroll-margin-top: 120px;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+}
+
+/* Digestive-system schematic: each organ group is a button (see components/digestive-diagram.tsx) */
+.diagram-torso {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.organ-context {
+  fill: color-mix(in srgb, var(--color-teal) 7%, var(--color-background));
+  stroke: color-mix(in srgb, var(--color-teal) 38%, var(--color-background));
+  stroke-width: 1.5;
+}
+
+.organ-context-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-teal) 32%, var(--color-background));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+[data-organ] {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 150ms ease;
+}
+
+[data-organ] .organ-fill {
+  fill: color-mix(in srgb, var(--color-teal) 15%, var(--color-background));
+  stroke: var(--color-teal);
+  stroke-width: 2;
+  transition: fill 150ms ease;
+}
+
+[data-organ] .organ-tube {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-teal) 30%, var(--color-background));
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 150ms ease;
+}
+
+[data-organ] .organ-tube-sm {
+  stroke-width: 11;
+}
+
+[data-organ] .organ-line {
+  fill: none;
+  stroke: var(--color-teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+[data-organ] .organ-dash {
+  stroke-width: 3;
+  stroke-dasharray: 1 11;
+}
+
+[data-organ] .organ-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: stroke;
+}
+
+[data-organ] .organ-hit-sm {
+  stroke-width: 26;
+}
+
+[data-organ] .organ-hit-fill {
+  fill: none;
+  pointer-events: fill;
+}
+
+[data-organ]:hover .organ-fill {
+  fill: color-mix(in srgb, var(--color-teal) 28%, var(--color-background));
+}
+
+[data-organ]:hover .organ-tube {
+  stroke: color-mix(in srgb, var(--color-teal) 48%, var(--color-background));
+}
+
+[data-organ][aria-pressed="true"] .organ-fill {
+  fill: var(--color-teal);
+}
+
+[data-organ][aria-pressed="true"] .organ-tube {
+  stroke: var(--color-teal);
+}
+
+[data-organ][aria-pressed="true"] .organ-line {
+  stroke: var(--color-background);
+  opacity: 0.8;
+}
+
+[data-organ][aria-pressed="true"] {
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-teal) 32%, transparent));
+}
+
+[data-organ]:focus-visible {
+  filter: drop-shadow(0 0 3px var(--color-teal));
+}
+
+/* Fade the organs that are not selected, restoring full contrast on hover or focus. */
+.digestive-diagram[data-selection]:not([data-selection="none"])
+  [data-organ]:not([aria-pressed="true"]) {
+  opacity: 0.6;
+}
+
+.digestive-diagram[data-selection]:not([data-selection="none"])
+  [data-organ]:not([aria-pressed="true"]):hover,
+.digestive-diagram[data-selection]:not([data-selection="none"])
+  [data-organ]:not([aria-pressed="true"]):focus-visible {
+  opacity: 1;
+}
+
+[data-organ]:focus-visible .organ-fill {
+  stroke: var(--color-foreground);
+  stroke-width: 3;
 }

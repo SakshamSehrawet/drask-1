@@ -1,157 +1,113 @@
-"use client";
+import { Mail, MapPin, Phone } from "lucide-react"
 
-import { useReveal } from "@/hooks/use-reveal";
-import { hospitalInfo } from "@/lib/content";
-import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
-import { MagneticButton } from "@/components/magnetic-button";
+import { LazyMap } from "@/components/lazy-map"
+import { Button } from "@/components/ui/button"
+import { hospital } from "@/lib/content"
+import { externalLinkProps } from "@/lib/contact-props"
+import type { PublicContact } from "@/lib/site-config"
+import type { Dictionary } from "@/lib/translations"
 
-export function AppointmentsSection() {
-  const { ref, isVisible } = useReveal(0.3);
-
+export function AppointmentsSection({
+  t,
+  contact,
+}: {
+  t: Dictionary
+  contact: PublicContact
+}) {
   return (
-    <section
-      ref={ref}
-      className="flex min-h-screen w-full items-center px-4 py-16 md:px-12 md:py-20 lg:px-16"
-    >
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="overflow-visible">
-          <div
-            className={`mb-8 transition-all duration-700 md:mb-16 ${
-              isVisible
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-12 opacity-0"
-            }`}
-          >
-            <h2 className="mb-2 font-sans text-3xl font-light tracking-tight text-foreground md:text-6xl lg:text-7xl">
-              Appointments & Location
-            </h2>
-            <p className="font-mono text-xs text-foreground/60 md:text-base">
-              / Visit us
-            </p>
-          </div>
+    <section id="appointments" className="scroll-mt-24 bg-background">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <h2 className="font-serif text-3xl text-foreground md:text-4xl">
+          {t.appointments.heading}
+        </h2>
+        <p className="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">
+          {t.appointments.intro}
+        </p>
 
-          <div className="grid gap-6 md:grid-cols-2 md:gap-16">
-            {/* Left side - Hospital info */}
-            <div className="space-y-5 md:space-y-6">
-              <div
-                className={`transition-all duration-700 ${
-                  isVisible
-                    ? "translate-x-0 opacity-100"
-                    : "-translate-x-16 opacity-0"
-                }`}
-                style={{ transitionDelay: "200ms" }}
-              >
-                <h3 className="mb-3 font-sans text-xl font-light text-foreground md:mb-4 md:text-3xl">
-                  {hospitalInfo.name}
-                </h3>
-
-                <div className="space-y-3 md:space-y-4">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-1 h-5 w-5 shrink-0 text-foreground/60" />
-                    <p className="text-sm text-foreground/90 md:text-base">
-                      {hospitalInfo.address}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 shrink-0 text-foreground/60" />
-                    <a
-                      href={`tel:${hospitalInfo.phone}`}
-                      className="min-h-[44px] flex items-center text-sm text-foreground/90 transition-colors hover:text-foreground md:text-base"
-                    >
-                      {hospitalInfo.phone}
-                    </a>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-5 w-5 shrink-0 text-foreground/60" />
-                    <a
-                      href={`mailto:${hospitalInfo.email}`}
-                      className="min-h-[44px] flex items-center text-sm text-foreground/90 transition-colors hover:text-foreground md:text-base"
-                    >
-                      {hospitalInfo.email}
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                className={`transition-all duration-700 ${
-                  isVisible
-                    ? "translate-x-0 opacity-100"
-                    : "-translate-x-16 opacity-0"
-                }`}
-                style={{ transitionDelay: "350ms" }}
-              >
-                <div className="mb-2 flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-foreground/60" />
-                  <h4 className="font-sans text-base font-light text-foreground md:text-lg">
-                    Consultation Hours
-                  </h4>
-                </div>
-                <div className="space-y-2 border-l border-foreground/20 pl-4">
-                  {hospitalInfo.timings.map((timing, i) => (
-                    <div
-                      key={i}
-                      className="flex justify-between text-xs text-foreground/80 md:text-sm"
-                    >
-                      <span>{timing.day}</span>
-                      <span className="font-mono">{timing.time}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className={`transition-all duration-700 ${
-                  isVisible
-                    ? "translate-y-0 opacity-100"
-                    : "translate-y-12 opacity-0"
-                }`}
-                style={{ transitionDelay: "500ms" }}
-              >
-                <a
-                  href={hospitalInfo.bookingLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MagneticButton
-                    size="lg"
-                    variant="primary"
-                    className="w-full md:w-auto flex items-center justify-center gap-2"
+        <div className="mt-10 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div className="flex flex-col gap-8">
+            <div>
+              <h3 className="font-serif text-2xl text-foreground">{hospital.name}</h3>
+              <p className="mt-4 text-base text-muted-foreground">
+                {t.appointments.addressLabel}
+              </p>
+              <address className="mt-0.5 text-lg not-italic text-foreground">
+                {contact.address ?? hospital.city}
+              </address>
+              {contact.phone ? (
+                <p className="mt-3">
+                  <a
+                    href={contact.phone.href}
+                    className="rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
                   >
-                    <span className="">Book Appointment</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </MagneticButton>
-                </a>
-              </div>
+                    {contact.phone.display}
+                  </a>
+                </p>
+              ) : null}
+              {contact.email ? (
+                <p className="mt-1">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="break-all rounded-md text-base text-teal underline-offset-4 hover:underline"
+                  >
+                    {contact.email}
+                  </a>
+                </p>
+              ) : null}
             </div>
 
-            {/* Right side - Map */}
-            <div
-              className={`transition-all duration-700 ${
-                isVisible
-                  ? "translate-x-0 opacity-100"
-                  : "translate-x-16 opacity-0"
-              }`}
-              style={{ transitionDelay: "400ms" }}
-            >
-              <div className="h-80 w-full overflow-hidden rounded-lg border border-foreground/20 md:h-96">
-                <iframe
-                  src={hospitalInfo.mapEmbedUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Hospital Location"
-                />
-              </div>
+            <div>
+              <h3 className="font-serif text-2xl text-foreground">
+                {t.appointments.hoursHeading}
+              </h3>
+              <dl className="mt-4 divide-y divide-border border-y border-border">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="text-base text-foreground">{t.appointments.weekdays}</dt>
+                  <dd className="text-base font-semibold text-foreground">
+                    {t.appointments.weekdayHours}
+                  </dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="text-base text-foreground">{t.appointments.sunday}</dt>
+                  <dd className="text-base font-semibold text-teal">
+                    {t.appointments.sundayHours}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
+                <a href="#contact">
+                  <Mail aria-hidden="true" />
+                  {t.actions.contact}
+                </a>
+              </Button>
+              {contact.phone ? (
+                <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
+                  <a href={contact.phone.href}>
+                    <Phone aria-hidden="true" />
+                    {t.actions.call}
+                  </a>
+                </Button>
+              ) : null}
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                <a {...externalLinkProps(hospital.directionsUrl)}>
+                  <MapPin aria-hidden="true" />
+                  {t.actions.directions}
+                  <span className="sr-only"> {t.appointments.directionsNote}</span>
+                </a>
+              </Button>
             </div>
           </div>
+
+          <LazyMap
+            src={hospital.mapEmbedUrl}
+            title={t.appointments.mapTitle}
+            loadingLabel={t.appointments.mapLoading}
+          />
         </div>
       </div>
     </section>
-  );
+  )
 }
