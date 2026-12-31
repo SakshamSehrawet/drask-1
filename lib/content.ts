@@ -112,3 +112,9 @@ export const profilePhoto = {
   width: 700,
   height: 704,
 }
+
+export const profileCutout = {
+  src: "/profile-cutout.png",
+  width: 560,
+  height: 690,
+}

@@ -19,6 +19,10 @@
   --color-teal-dark: #083c46;
   --color-accent: #b45309;
   --color-accent-hover: #92400e;
+  --color-sand: #f4e7d2;
+  --color-clay-light: #e3b787;
+  --color-clay: #d59d68;
+  --color-clay-deep: #a8632f;
   --color-accent-foreground: #ffffff;
   --color-destructive: #b42318;
   --color-danger: #b42318;
@@ -110,6 +114,19 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Hero portrait: halftone dots behind the cut-out figure and the figure's edge treatment */
+.hero-portrait-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-surface) 52%, transparent) 1.6px,
+    transparent 1.7px
+  );
+  background-size: 13px 13px;
+}
+
+.hero-portrait-person {
+  filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--color-teal-dark) 60%, transparent));
 }
 
 /* Digestive-system schematic: each organ group is a button (see components/digestive-diagram.tsx) */

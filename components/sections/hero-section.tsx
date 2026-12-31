@@ -1,8 +1,7 @@
-import Image from "next/image"
 import { Phone } from "lucide-react"
 
+import { HeroPortrait } from "@/components/hero-portrait"
 import { Button } from "@/components/ui/button"
-import { profilePhoto } from "@/lib/content"
 import type { PublicContact } from "@/lib/site-config"
 import type { Dictionary } from "@/lib/translations"
 
@@ -24,16 +23,8 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
             </p>
           </div>
 
-          <div className="mx-auto w-full max-w-[360px] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none md:self-center">
-            <Image
-              src={profilePhoto.src}
-              alt={t.hero.portraitAlt}
-              width={profilePhoto.width}
-              height={profilePhoto.height}
-              priority
-              sizes="(min-width: 768px) 460px, 90vw"
-              className="h-48 w-full rounded-lg object-cover object-top sm:h-56 md:h-auto md:object-contain"
-            />
+          <div className="w-full md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+            <HeroPortrait alt={t.hero.portraitAlt} />
           </div>
 
           <div className="md:col-start-1 md:row-start-2 md:self-start">
