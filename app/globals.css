@@ -19,6 +19,8 @@
   --color-teal-dark: #083c46;
   --color-teal-light: #1b6e80;
   --color-teal-glow: #68cbd9;
+  /* Slate tone behind the hero portrait */
+  --color-navy: #293144;
   --color-accent: #b45309;
   --color-accent-hover: #92400e;
   --color-accent-foreground: #ffffff;
@@ -112,35 +114,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Hero portrait: the figure sits in front of a tonal teal disc and catches its glow along the edges */
-.hero-portrait-person {
-  filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--color-teal-dark) 62%, transparent));
-}
-
-.hero-portrait-rim {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-teal-glow) 92%, transparent) 0%,
-      transparent 14%
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-teal-glow) 92%, transparent) 0%,
-      color-mix(in srgb, var(--color-teal-glow) 58%, transparent) 6%,
-      transparent 28%,
-      transparent 72%,
-      color-mix(in srgb, var(--color-teal-glow) 58%, transparent) 94%,
-      color-mix(in srgb, var(--color-teal-glow) 92%, transparent) 100%
-    );
-  -webkit-mask-image: url("/profile-cutout.png");
-  mask-image: url("/profile-cutout.png");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
 }
 
 /* Digestive-system schematic: each organ group is a button (see components/digestive-diagram.tsx) */

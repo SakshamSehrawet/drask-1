@@ -118,6 +118,8 @@ export const en = {
       "He is actively involved in academic research, clinical training and continuing medical education, and his peer-reviewed publications include work in the Journal of Minimal Access Surgery, Annals of Surgical Oncology and HPB.",
     ],
     educationHeading: "Education and training",
+    readMore: "Read more",
+    readLess: "Read less",
   },
   appointments: {
     heading: "Appointments",
@@ -329,6 +331,8 @@ export const hi: Dictionary = {
       "वे शैक्षणिक शोध, क्लिनिकल प्रशिक्षण और निरंतर चिकित्सा शिक्षा से सक्रिय रूप से जुड़े हैं। उनके सहकर्मी-समीक्षित प्रकाशन Journal of Minimal Access Surgery, Annals of Surgical Oncology और HPB जैसी पत्रिकाओं में आए हैं।",
     ],
     educationHeading: "शिक्षा और प्रशिक्षण",
+    readMore: "और पढ़ें",
+    readLess: "कम पढ़ें",
   },
   appointments: {
     heading: "अपॉइंटमेंट",
