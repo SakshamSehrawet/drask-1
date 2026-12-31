@@ -1,12 +1,18 @@
 "use client"
 
 import { useState } from "react"
+import { X } from "lucide-react"
 
 import { DigestiveDiagram, type OrganId } from "@/components/digestive-diagram"
 import { useLocale } from "@/components/locale-provider"
+import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
+import { useMediaQuery } from "@/hooks/use-media-query"
+import type { Dictionary } from "@/lib/translations"
 import { cn } from "@/lib/utils"
 
 type GroupId = OrganId | "hernia" | "others"
+type Group = Dictionary["treatments"]["groups"][GroupId]
+type TreatmentsLabels = Dictionary["treatments"]
 
 const GROUP_ORDER: GroupId[] = [
   "gallbladder",
@@ -20,12 +26,66 @@ const GROUP_ORDER: GroupId[] = [
 /** Conditions that are not depicted in the organ schematic get their own buttons under it. */
 const DIAGRAM_EXTRAS: GroupId[] = ["hernia", "others"]
 
+/**
+ * Below lg the diagram fills the screen on its own, so the explanation opens in a bottom
+ * sheet over it instead of sitting further down the page.
+ */
+const COMPACT_QUERY = "(max-width: 1023px)"
+
+function TreatmentDetail({
+  group,
+  labels,
+  className,
+}: {
+  group: Group
+  labels: TreatmentsLabels
+  className?: string
+}) {
+  return (
+    <div className={cn("grid gap-5 sm:grid-cols-2", className)}>
+      <div>
+        <h4 className="font-sans text-base font-semibold text-teal">
+          {labels.conditionsLabel}
+        </h4>
+        <ul className="mt-2 flex flex-col gap-1.5">
+          {group.conditions.map((condition) => (
+            <li key={condition} className="text-base text-foreground">
+              {condition}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-sans text-base font-semibold text-teal">
+          {labels.surgeriesLabel}
+        </h4>
+        <ul className="mt-2 flex flex-col gap-1.5">
+          {group.surgeries.map((surgery) => (
+            <li key={surgery} className="text-base text-foreground">
+              {surgery}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
 export function TreatmentsExplorer() {
   const { t } = useLocale()
   const [selected, setSelected] = useState<GroupId>("gallbladder")
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const isCompact = useMediaQuery(COMPACT_QUERY)
   const group = t.treatments.groups[selected]
   const diagramSelection =
     selected === "hernia" || selected === "others" ? null : selected
+  const sheetVisible = isCompact && sheetOpen
+  const controlsId = sheetVisible ? "treatments-sheet" : isCompact ? undefined : "treatments-detail"
+
+  const selectGroup = (id: GroupId) => {
+    setSelected(id)
+    if (isCompact) setSheetOpen(true)
+  }
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
@@ -36,7 +96,7 @@ export function TreatmentsExplorer() {
         <div className="mt-4 flex justify-center">
           <DigestiveDiagram
             selected={diagramSelection}
-            onSelect={(id) => setSelected(id)}
+            onSelect={selectGroup}
             labels={t.treatments}
           />
         </div>
@@ -52,8 +112,8 @@ export function TreatmentsExplorer() {
                 key={id}
                 type="button"
                 aria-pressed={active}
-                aria-controls="treatments-detail"
-                onClick={() => setSelected(id)}
+                aria-controls={controlsId}
+                onClick={() => selectGroup(id)}
                 className={cn(
                   "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors",
                   active
@@ -84,8 +144,8 @@ export function TreatmentsExplorer() {
                   <button
                     type="button"
                     aria-pressed={active}
-                    aria-controls="treatments-detail"
-                    onClick={() => setSelected(id)}
+                    aria-controls={controlsId}
+                    onClick={() => selectGroup(id)}
                     className={cn(
                       "flex h-full min-h-14 w-full items-center rounded-lg border px-4 py-3 text-left text-base font-medium leading-snug transition-colors",
                       active
@@ -105,37 +165,36 @@ export function TreatmentsExplorer() {
           id="treatments-detail"
           aria-live="polite"
           aria-atomic="true"
-          className="rounded-lg border border-border bg-surface p-5 md:p-6"
+          className="hidden rounded-lg border border-border bg-surface p-5 md:p-6 lg:block"
         >
           <h3 className="font-serif text-2xl text-foreground">{group.name}</h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div>
-              <h4 className="font-sans text-base font-semibold text-teal">
-                {t.treatments.conditionsLabel}
-              </h4>
-              <ul className="mt-2 flex flex-col gap-1.5">
-                {group.conditions.map((condition) => (
-                  <li key={condition} className="text-base text-foreground">
-                    {condition}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-sans text-base font-semibold text-teal">
-                {t.treatments.surgeriesLabel}
-              </h4>
-              <ul className="mt-2 flex flex-col gap-1.5">
-                {group.surgeries.map((surgery) => (
-                  <li key={surgery} className="text-base text-foreground">
-                    {surgery}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <TreatmentDetail group={group} labels={t.treatments} className="mt-4 gap-4" />
         </div>
       </div>
+
+      <Drawer open={sheetVisible} onOpenChange={setSheetOpen}>
+        <DrawerContent
+          id="treatments-sheet"
+          aria-describedby={undefined}
+          className="max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-border bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]"
+        >
+          <div className="flex items-start justify-between gap-3 pt-1">
+            <DrawerTitle className="pt-1 font-serif text-2xl leading-snug text-foreground">
+              {group.name}
+            </DrawerTitle>
+            <DrawerClose asChild>
+              <button
+                type="button"
+                aria-label={t.treatments.closeSheet}
+                className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+              >
+                <X aria-hidden="true" className="size-5" />
+              </button>
+            </DrawerClose>
+          </div>
+          <TreatmentDetail group={group} labels={t.treatments} className="mt-3" />
+        </DrawerContent>
+      </Drawer>
     </div>
   )
 }

@@ -59,6 +59,7 @@ export const en = {
     listLabel: "Organs and conditions",
     conditionsLabel: "Conditions",
     surgeriesLabel: "Surgeries",
+    closeSheet: "Close",
     groups: {
       gallbladder: {
         name: "Gallbladder",
@@ -284,6 +285,7 @@ export const hi: Dictionary = {
     listLabel: "अंग और रोग",
     conditionsLabel: "रोग",
     surgeriesLabel: "सर्जरी",
+    closeSheet: "बंद करें",
     groups: {
       gallbladder: {
         name: "पित्ताशय",

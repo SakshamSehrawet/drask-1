@@ -70,7 +70,7 @@ export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagra
       role="group"
       aria-label={labels.diagramLabel}
       data-selection={selected ?? "none"}
-      className="digestive-diagram h-auto w-full max-w-[320px] md:max-w-[360px]"
+      className="digestive-diagram h-auto w-full max-w-[300px] md:max-w-[360px]"
     >
       <path className="diagram-torso" d={TORSO_PATH} />
 
