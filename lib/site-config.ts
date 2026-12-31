@@ -55,8 +55,11 @@ function toAddress(value: string): string | null {
   return value.length >= 8 && !value.includes("[") ? value : null
 }
 
-const phone = toPhoneLink(cleanEnvValue(raw("PHONE")), "tel")
-const whatsapp = toPhoneLink(cleanEnvValue(raw("WHATSAPP")), "whatsapp")
+const phoneRaw = cleanEnvValue(raw("PHONE"))
+const whatsappRaw = cleanEnvValue(raw("WHATSAPP"))
+const phone = toPhoneLink(phoneRaw, "tel")
+// WHATSAPP can still be an unconfirmed placeholder; fall back to the clinic phone number.
+const whatsapp = toPhoneLink(whatsappRaw, "whatsapp") ?? toPhoneLink(phoneRaw, "whatsapp")
 const email = toEmail(cleanEnvValue(raw("EMAIL")))
 const bookingUrl = toHttpsUrl(cleanEnvValue(raw("BOOKING_URL")))
 const experience = toExperience(cleanEnvValue(raw("EXPERIENCE")))

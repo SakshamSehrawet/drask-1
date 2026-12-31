@@ -10,6 +10,7 @@ import {
 import "./globals.css"
 import { LocaleProvider } from "@/components/locale-provider"
 import { MobileActionBar } from "@/components/mobile-action-bar"
+import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { doctor, education, hospital, profilePhoto } from "@/lib/content"
 import { getServerDictionary } from "@/lib/i18n"
 import { contact, siteOrigin } from "@/lib/site-config"
@@ -156,6 +157,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </a>
           {children}
           <MobileActionBar contact={contact} />
+          <WhatsAppFloat contact={contact} />
         </LocaleProvider>
         <script
           type="application/ld+json"

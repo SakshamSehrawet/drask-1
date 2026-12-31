@@ -25,6 +25,9 @@
   --color-border: #d5e0e2;
   --color-input: #7c9197;
   --color-ring: #0b4f5c;
+  --color-whatsapp: #128c7e;
+  --color-whatsapp-hover: #0e6f64;
+  --color-whatsapp-foreground: #ffffff;
   --color-card: #ffffff;
   --color-card-foreground: #14232b;
   --color-popover: #ffffff;
@@ -110,9 +113,29 @@
 }
 
 /* Digestive-system schematic: each organ group is a button (see components/digestive-diagram.tsx) */
+.diagram-torso {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.organ-context {
+  fill: color-mix(in srgb, var(--color-teal) 7%, var(--color-background));
+  stroke: color-mix(in srgb, var(--color-teal) 38%, var(--color-background));
+  stroke-width: 1.5;
+}
+
+.organ-context-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-teal) 32%, var(--color-background));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
 [data-organ] {
   cursor: pointer;
   outline: none;
+  transition: opacity 150ms ease;
 }
 
 [data-organ] .organ-fill {
@@ -125,7 +148,7 @@
 [data-organ] .organ-tube {
   fill: none;
   stroke: color-mix(in srgb, var(--color-teal) 30%, var(--color-background));
-  stroke-width: 15;
+  stroke-width: 16;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 150ms ease;
@@ -143,10 +166,15 @@
   opacity: 0.55;
 }
 
+[data-organ] .organ-dash {
+  stroke-width: 3;
+  stroke-dasharray: 1 11;
+}
+
 [data-organ] .organ-hit {
   fill: none;
   stroke: transparent;
-  stroke-width: 36;
+  stroke-width: 30;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: stroke;
@@ -154,6 +182,11 @@
 
 [data-organ] .organ-hit-sm {
   stroke-width: 26;
+}
+
+[data-organ] .organ-hit-fill {
+  fill: none;
+  pointer-events: fill;
 }
 
 [data-organ]:hover .organ-fill {
@@ -177,8 +210,25 @@
   opacity: 0.8;
 }
 
+[data-organ][aria-pressed="true"] {
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-teal) 32%, transparent));
+}
+
 [data-organ]:focus-visible {
   filter: drop-shadow(0 0 3px var(--color-teal));
+}
+
+/* Fade the organs that are not selected, restoring full contrast on hover or focus. */
+.digestive-diagram[data-selection]:not([data-selection="none"])
+  [data-organ]:not([aria-pressed="true"]) {
+  opacity: 0.6;
+}
+
+.digestive-diagram[data-selection]:not([data-selection="none"])
+  [data-organ]:not([aria-pressed="true"]):hover,
+.digestive-diagram[data-selection]:not([data-selection="none"])
+  [data-organ]:not([aria-pressed="true"]):focus-visible {
+  opacity: 1;
 }
 
 [data-organ]:focus-visible .organ-fill {

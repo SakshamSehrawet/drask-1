@@ -45,18 +45,19 @@ export function TreatmentsExplorer() {
           </h3>
           <ul
             aria-labelledby="treatments-list-label"
-            className="grid grid-cols-2 gap-2 sm:grid-cols-3"
+            className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3"
           >
             {GROUP_ORDER.map((id) => {
               const active = selected === id
               return (
-                <li key={id}>
+                <li key={id} className="h-full">
                   <button
                     type="button"
                     aria-pressed={active}
+                    aria-controls="treatments-detail"
                     onClick={() => setSelected(id)}
                     className={cn(
-                      "min-h-11 w-full rounded-lg border px-3 py-2 text-left text-base font-medium transition-colors",
+                      "flex h-full min-h-14 w-full items-center rounded-lg border px-4 py-3 text-left text-base font-medium leading-snug transition-colors",
                       active
                         ? "border-teal bg-teal text-background"
                         : "border-border bg-background text-foreground hover:border-teal/60 hover:bg-surface",
@@ -71,6 +72,7 @@ export function TreatmentsExplorer() {
         </div>
 
         <div
+          id="treatments-detail"
           aria-live="polite"
           aria-atomic="true"
           className="rounded-lg border border-border bg-surface p-5 md:p-6"

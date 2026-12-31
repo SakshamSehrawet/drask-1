@@ -14,11 +14,32 @@ type DigestiveDiagramProps = {
   labels: Labels
 }
 
-const COLON_PATH =
-  "M 96 300 L 96 224 Q 96 210 110 210 L 222 210 Q 236 210 236 224 L 236 296 Q 236 310 222 316 L 188 324"
-const RECTUM_PATH = "M 188 324 L 178 372"
+const TORSO_PATH =
+  "M 180 30 C 122 30 88 54 78 100 C 68 148 64 218 68 284 C 72 348 90 404 126 430 C 148 444 212 444 234 430 C 270 404 288 348 292 284 C 296 218 292 148 282 100 C 272 54 238 30 180 30 Z"
+
+const LIVER_PATH =
+  "M 78 108 C 80 82 108 64 146 66 C 176 68 196 80 204 98 C 196 110 178 114 160 110 C 144 122 134 138 118 146 C 98 154 76 138 78 108 Z"
+
+const STOMACH_PATH =
+  "M 180 92 C 190 80 216 78 234 92 C 252 106 256 134 242 154 C 228 174 200 182 178 172 C 162 164 158 146 168 134 C 176 124 190 122 198 112 C 204 104 196 96 184 96 Z"
+
+const GALLBLADDER_PATH =
+  "M 128 130 C 140 128 148 138 146 150 C 143 162 129 166 120 159 C 112 152 114 138 128 130 Z"
+
+const PANCREAS_PATH =
+  "M 148 186 C 156 176 172 176 186 181 C 210 188 234 186 256 177 C 268 171 278 171 284 177 C 286 187 276 191 260 193 C 238 196 212 200 188 200 C 168 200 152 200 144 195 C 138 190 142 187 148 186 Z"
+
+const DUODENUM_PATH =
+  "M 172 161 C 150 158 132 170 132 186 C 132 198 146 204 162 202 C 178 200 188 200 194 199"
+
 const SMALL_BOWEL_PATH =
-  "M 122 238 C 140 227 168 229 188 237 C 200 242 200 249 186 253 C 162 259 138 255 126 263 C 116 269 124 279 142 279 C 164 279 190 281 206 274"
+  "M 206 216 C 208 224 198 230 178 234 C 152 240 128 238 120 250 C 112 262 128 272 154 268 C 180 264 204 260 224 268 C 242 275 240 290 218 294 C 192 298 162 292 140 298 C 124 302 122 314 142 318 C 168 324 200 316 226 322 C 236 324 238 332 230 336"
+
+const APPENDIX_PATH =
+  "M 96 324 C 88 336 90 350 98 356 C 104 350 102 336 102 326 Z"
+
+const COLON_PATH =
+  "M 100 320 L 100 226 Q 100 208 118 208 L 244 208 Q 262 208 262 226 L 262 304 C 262 322 250 334 232 340 C 214 346 198 354 190 366 L 184 404"
 
 function activate(event: KeyboardEvent<SVGGElement>, action: () => void) {
   if (event.key === "Enter" || event.key === " ") {
@@ -28,8 +49,9 @@ function activate(event: KeyboardEvent<SVGGElement>, action: () => void) {
 }
 
 /**
- * Simple schematic of the digestive system. Each organ is a keyboard-operable toggle
- * (role="button" + aria-pressed) that mirrors the button list next to it.
+ * Digestive-system schematic. Each treatable organ is a keyboard-operable toggle
+ * (role="button" + aria-pressed) that mirrors the organ buttons next to it.
+ * The liver is context only and is not interactive.
  */
 export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagramProps) {
   const organProps = (id: OrganId) => ({
@@ -44,57 +66,69 @@ export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagra
 
   return (
     <svg
-      viewBox="0 0 320 400"
+      viewBox="0 0 360 460"
       role="group"
       aria-label={labels.diagramLabel}
-      className="h-auto w-full max-w-[300px] md:max-w-[330px]"
+      data-selection={selected ?? "none"}
+      className="digestive-diagram h-auto w-full max-w-[320px] md:max-w-[360px]"
     >
-      {/* Food pipe and stomach */}
-      <g {...organProps("upper")}>
-        <rect className="organ-fill" x="153" y="14" width="16" height="78" rx="8" />
-        <path
-          className="organ-fill"
-          d="M 153 88 C 146 100 130 108 124 124 C 118 142 128 160 148 168 C 170 176 196 168 204 150 C 210 134 204 116 190 106 C 182 100 174 96 171 88 Z"
-        />
+      <path className="diagram-torso" d={TORSO_PATH} />
+
+      {/* Liver is shown for orientation only; it is not one of the treatment groups. */}
+      <g aria-hidden="true">
+        <path className="organ-context" d={LIVER_PATH} />
+        <path className="organ-context-line" d="M 110 96 C 138 84 170 84 192 96" />
       </g>
 
       {/* Gallbladder */}
       <g {...organProps("gallbladder")}>
-        <path
-          className="organ-hit"
-          d="M 88 122 C 98 132 98 150 90 160"
-        />
-        <path
-          className="organ-fill"
-          d="M 88 118 C 100 126 104 142 98 154 C 94 162 82 164 76 156 C 68 146 72 128 82 120 Z"
-        />
-        <path className="organ-line" d="M 88 162 C 94 172 106 178 118 182" />
+        <title>{labels.groups.gallbladder.name}</title>
+        <path className="organ-hit organ-hit-sm" d={GALLBLADDER_PATH} />
+        <path className="organ-fill" d={GALLBLADDER_PATH} />
+        <path className="organ-line" d="M 138 162 C 146 170 154 176 160 182" />
+        <path className="organ-line" d="M 160 182 C 166 190 168 198 170 206" />
+      </g>
+
+      {/* Food pipe and stomach */}
+      <g {...organProps("upper")}>
+        <title>{labels.groups.upper.name}</title>
+        <rect className="organ-fill" x="171" y="10" width="18" height="88" rx="9" />
+        <path className="organ-line organ-dash" d="M 180 18 L 180 82" />
+        <path className="organ-fill" d={STOMACH_PATH} />
+        <path className="organ-line" d="M 200 100 C 214 94 230 98 240 110" />
+        <path className="organ-line" d="M 204 136 C 218 128 232 130 242 138" />
+        <path className="organ-line" d="M 196 152 C 210 146 226 148 238 154" />
       </g>
 
       {/* Pancreas */}
       <g {...organProps("pancreas")}>
+        <title>{labels.groups.pancreas.name}</title>
+        <path className="organ-hit organ-hit-sm" d={PANCREAS_PATH} />
+        <path className="organ-fill" d={PANCREAS_PATH} />
         <path
-          className="organ-fill"
-          d="M 116 188 C 128 176 152 178 176 184 C 200 190 220 186 236 174 C 242 186 234 198 216 202 C 192 206 158 204 136 202 C 122 200 112 196 116 188 Z"
+          className="organ-line organ-dash"
+          d="M 152 188 C 178 194 214 192 242 184 C 258 180 270 178 280 178"
         />
-      </g>
-
-      {/* Colon and rectum */}
-      <g {...organProps("colorectal")}>
-        <path className="organ-hit" d={COLON_PATH} />
-        <path className="organ-hit" d={RECTUM_PATH} />
-        <path className="organ-tube" d={COLON_PATH} />
-        <path className="organ-tube" d={RECTUM_PATH} />
       </g>
 
       {/* Small intestine and appendix */}
       <g {...organProps("small")}>
+        <title>{labels.groups.small.name}</title>
+        <path className="organ-hit organ-hit-sm" d={DUODENUM_PATH} />
+        <path className="organ-tube organ-tube-sm" d={DUODENUM_PATH} />
         <path className="organ-hit organ-hit-sm" d={SMALL_BOWEL_PATH} />
         <path className="organ-tube organ-tube-sm" d={SMALL_BOWEL_PATH} />
-        <path
-          className="organ-fill"
-          d="M 98 304 C 92 310 88 320 92 330 C 95 334 101 332 102 326 C 103 318 104 310 106 304 Z"
-        />
+        <rect className="organ-hit-fill" x="112" y="228" width="138" height="108" />
+        <path className="organ-hit organ-hit-sm" d={APPENDIX_PATH} />
+        <path className="organ-fill" d={APPENDIX_PATH} />
+      </g>
+
+      {/* Colon and rectum */}
+      <g {...organProps("colorectal")}>
+        <title>{labels.groups.colorectal.name}</title>
+        <path className="organ-hit" d={COLON_PATH} />
+        <path className="organ-tube" d={COLON_PATH} />
+        <path className="organ-line organ-dash" d={COLON_PATH} />
       </g>
     </svg>
   )

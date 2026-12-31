@@ -35,20 +35,20 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 md:h-20 md:px-8">
         <a href="#top" className="flex min-w-0 flex-col justify-center rounded-md py-1">
-          <span className="font-serif text-base font-semibold leading-snug text-foreground md:whitespace-nowrap md:text-lg xl:text-xl">
+          <span className="font-serif text-base font-semibold leading-snug text-foreground md:whitespace-nowrap md:text-lg">
             {t.hero.name}
           </span>
-          <span className="hidden text-sm leading-tight text-muted-foreground sm:block">
+          <span className="hidden text-sm leading-tight text-muted-foreground sm:block md:whitespace-nowrap">
             {t.header.subtitle}
           </span>
         </a>
 
-        <nav aria-label={t.nav.primary} className="hidden items-center gap-1 xl:flex">
+        <nav aria-label={t.nav.primary} className="hidden shrink-0 items-center gap-0.5 xl:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded-md px-3 py-2 text-base text-foreground/85 transition-colors hover:bg-surface hover:text-teal"
+              className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface hover:text-teal"
             >
               {link.label}
             </a>
@@ -60,14 +60,14 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
 
           <div className="hidden items-center gap-2 md:flex">
             {contact.phone ? (
-              <Button asChild variant="accent">
+              <Button asChild variant="accent" size="sm">
                 <a href={contact.phone.href}>
                   <Phone aria-hidden="true" />
                   {t.actions.call}
                 </a>
               </Button>
             ) : null}
-            <Button asChild variant="accent">
+            <Button asChild variant="accent" size="sm">
               <a {...bookProps}>
                 <CalendarPlus aria-hidden="true" />
                 {t.actions.book}
