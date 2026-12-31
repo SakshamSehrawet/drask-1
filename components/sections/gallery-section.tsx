@@ -14,7 +14,7 @@ export function GallerySection({ t }: { t: Dictionary }) {
           {t.gallery.intro}
         </p>
 
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-x-3 gap-y-6 min-[400px]:grid-cols-2 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3">
           {galleryPhotos.map((photo) => {
             const caption = t.gallery.captions[photo.key]
             return (
@@ -25,7 +25,7 @@ export function GallerySection({ t }: { t: Dictionary }) {
                       src={photo.src}
                       alt={caption}
                       fill
-                      sizes="(min-width: 1024px) 33vw, 50vw"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 400px) 50vw, 100vw"
                       className="object-cover"
                     />
                   </div>

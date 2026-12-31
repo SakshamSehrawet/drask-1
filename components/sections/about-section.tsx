@@ -38,7 +38,7 @@ export function AboutSection({ t }: { t: Dictionary }) {
                 aria-expanded={expanded}
                 aria-controls={moreId}
                 onClick={() => setExpanded((open) => !open)}
-                className="mt-4 inline-flex items-center gap-1.5 text-base font-semibold text-teal underline-offset-4 hover:underline"
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-teal underline-offset-4 hover:underline"
               >
                 {expanded ? t.about.readLess : t.about.readMore}
                 <ChevronDown

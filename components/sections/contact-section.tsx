@@ -31,7 +31,7 @@ export function ContactSection({
                   <dd className="mt-0.5">
                     <a
                       href={contact.phone.href}
-                      className="rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
                     >
                       {contact.phone.display}
                     </a>
@@ -44,7 +44,7 @@ export function ContactSection({
                   <dd className="mt-0.5">
                     <a
                       {...externalLinkProps(contact.whatsapp.href)}
-                      className="rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
                     >
                       {contact.whatsapp.display}
                       <span className="sr-only"> {t.actions.opensInNewTab}</span>
@@ -75,7 +75,7 @@ export function ContactSection({
                   <dd className="mt-0.5">
                     <a
                       href={`mailto:${contact.email}`}
-                      className="break-all rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center break-all rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
                     >
                       {contact.email}
                     </a>

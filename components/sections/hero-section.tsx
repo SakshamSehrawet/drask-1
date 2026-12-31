@@ -23,10 +23,6 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
             </p>
           </div>
 
-          <div className="w-full md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
-            <HeroPortrait alt={t.hero.portraitAlt} />
-          </div>
-
           <div className="md:col-start-1 md:row-start-2 md:self-start">
             <p className="max-w-md text-pretty text-base text-surface md:text-lg">
               {t.hero.support}
@@ -44,6 +40,10 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
             </div>
 
             <p className="mt-4 text-sm text-surface md:mt-6 md:text-base">{t.hero.meta}</p>
+          </div>
+
+          <div className="w-full md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+            <HeroPortrait alt={t.hero.portraitAlt} />
           </div>
         </div>
       </div>

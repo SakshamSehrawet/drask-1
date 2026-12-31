@@ -32,7 +32,7 @@ export function LanguageToggle({ className }: { className?: string }) {
             aria-pressed={active}
             onClick={() => setLocale(option.value)}
             className={cn(
-              "inline-flex h-9 min-w-11 items-center justify-center rounded-md px-2.5 text-sm font-semibold transition-colors md:h-9",
+              "inline-flex size-11 items-center justify-center rounded-md text-sm font-semibold transition-colors",
               active
                 ? "bg-teal text-background"
                 : "text-muted-foreground hover:bg-surface hover:text-foreground",

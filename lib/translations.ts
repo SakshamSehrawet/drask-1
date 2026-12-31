@@ -37,6 +37,7 @@ export const en = {
     headline: "GI and cancer surgery in Hisar",
     support: "Laparoscopic, robotic GI oncosurgery and minimally invasive surgery.",
     name: "Dr. Anoop Singh Khod",
+    shortName: "Dr. A. S. Khod",
     qualification: "DrNB Surgical Gastroenterology",
     meta: "Hisar, Haryana · Mon–Sat, 10 AM–5 PM",
     portraitAlt: "Portrait of Dr. Anoop Singh Khod in a white coat",
@@ -55,7 +56,10 @@ export const en = {
       "Conditions of the digestive system, treated with laparoscopic, robotic and open surgery.",
     diagramLabel: "Schematic diagram of the digestive system",
     diagramHint: "Select an organ",
-    liverLabel: "Liver",
+    /* Narrow screens use a larger type size, so the long label wraps onto two lines. */
+    diagramLines: {
+      small: ["Small intestine", "and appendix"],
+    },
     listLabel: "Organs and conditions",
     conditionsLabel: "Conditions",
     surgeriesLabel: "Surgeries",
@@ -253,6 +257,7 @@ export const hi: Dictionary = {
     headline: "हिसार में जीआई और कैंसर सर्जरी",
     support: "लैप्रोस्कोपिक, रोबोटिक जीआई ऑन्कोसर्जरी और न्यूनतम इनवेसिव सर्जरी।",
     name: "डॉ. अनूप सिंह खोड",
+    shortName: "डॉ. ए. एस. खोड",
     qualification: "DrNB सर्जिकल गैस्ट्रोएंटरोलॉजी",
     meta: "हिसार, हरियाणा · सोम–शनि, सुबह 10 – शाम 5 बजे",
     portraitAlt: "सफ़ेद कोट में डॉ. अनूप सिंह खोड का चित्र",
@@ -271,7 +276,9 @@ export const hi: Dictionary = {
       "पाचन तंत्र के रोग, जिनका इलाज लैप्रोस्कोपिक, रोबोटिक और ओपन सर्जरी से किया जाता है।",
     diagramLabel: "पाचन तंत्र का सरल चित्र",
     diagramHint: "अंग चुनें",
-    liverLabel: "यकृत",
+    diagramLines: {
+      small: ["छोटी आंत और अपेंडिक्स"],
+    },
     listLabel: "अंग और रोग",
     conditionsLabel: "रोग",
     surgeriesLabel: "सर्जरी",

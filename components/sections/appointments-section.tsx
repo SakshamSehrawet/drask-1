@@ -35,10 +35,10 @@ export function AppointmentsSection({
                 {contact.address ?? hospital.city}
               </address>
               {contact.phone ? (
-                <p className="mt-3">
+                <p className="mt-1.5">
                   <a
                     href={contact.phone.href}
-                    className="rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center rounded-md text-lg font-semibold text-teal underline-offset-4 hover:underline"
                   >
                     {contact.phone.display}
                   </a>

@@ -133,20 +133,14 @@ export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagra
         </g>
       </g>
 
-      <g aria-hidden="true" className="diagram-labels">
+      <g aria-hidden="true" className="diagram-labels diagram-labels-wide">
         <text className="diagram-label" x="8" y="24">
           {labels.groups.gallbladder.name}
         </text>
         <path className="diagram-leader" d="M 99 18 L 143 168" />
         <circle className="diagram-leader-dot" cx="143" cy="168" r="2.5" />
 
-        <text className="diagram-label" x="8" y="47">
-          {labels.liverLabel}
-        </text>
-        <path className="diagram-leader" d="M 50 42 L 100 104" />
-        <circle className="diagram-leader-dot" cx="100" cy="104" r="2.5" />
-
-        <text className="diagram-label" x="226" y="24">
+        <text className="diagram-label" x="384" y="24" textAnchor="end">
           {labels.groups.upper.name}
         </text>
         <path className="diagram-leader" d="M 222 20 L 206 56" />
@@ -168,6 +162,40 @@ export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagra
           {labels.groups.colorectal.name}
         </text>
         <path className="diagram-leader" d="M 271 512 L 277 344" />
+        <circle className="diagram-leader-dot" cx="277" cy="344" r="2.5" />
+      </g>
+
+      <g aria-hidden="true" className="diagram-labels diagram-labels-narrow">
+        <text className="diagram-label" x="6" y="26">
+          {labels.groups.gallbladder.name}
+        </text>
+        <path className="diagram-leader" d="M 99 20 L 143 168" />
+        <circle className="diagram-leader-dot" cx="143" cy="168" r="2.5" />
+
+        <text className="diagram-label" x="384" y="26" textAnchor="end">
+          {labels.groups.upper.name}
+        </text>
+        <path className="diagram-leader" d="M 222 22 L 206 56" />
+        <circle className="diagram-leader-dot" cx="204" cy="58" r="2.5" />
+
+        <text className="diagram-label" x="384" y="226" textAnchor="end">
+          {labels.groups.pancreas.name}
+        </text>
+        <path className="diagram-leader" d="M 300 224 L 315 224" />
+        <circle className="diagram-leader-dot" cx="300" cy="224" r="2.5" />
+
+        {labels.diagramLines.small.map((line, index) => (
+          <text key={line} className="diagram-label" x="6" y={504 + index * 25}>
+            {line}
+          </text>
+        ))}
+        <path className="diagram-leader" d="M 150 496 L 115 380" />
+        <circle className="diagram-leader-dot" cx="115" cy="380" r="2.5" />
+
+        <text className="diagram-label" x="384" y="504" textAnchor="end">
+          {labels.groups.colorectal.name}
+        </text>
+        <path className="diagram-leader" d="M 271 496 L 277 344" />
         <circle className="diagram-leader-dot" cx="277" cy="344" r="2.5" />
       </g>
     </svg>

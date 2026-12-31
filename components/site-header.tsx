@@ -32,23 +32,15 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 md:h-20 md:px-8">
-        <div className="flex min-w-0 flex-col justify-center py-1">
+      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 md:min-h-20 md:gap-3 md:px-8">
+        <div className="flex min-w-0 flex-col justify-center md:py-1.5">
           <a
             href="#top"
-            className="w-fit rounded-md font-serif text-sm font-semibold leading-snug text-foreground sm:text-base md:whitespace-nowrap md:text-lg"
+            className="inline-flex min-h-11 w-fit items-center rounded-md font-serif text-sm font-semibold leading-snug text-foreground md:text-base lg:text-lg xl:whitespace-nowrap"
           >
-            {t.hero.name}
+            <span className="min-[400px]:hidden">{t.hero.shortName}</span>
+            <span className="hidden min-[400px]:inline">{t.hero.name}</span>
           </a>
-          {contact.phone ? (
-            <a
-              href={contact.phone.href}
-              aria-label={`${t.actions.callNow}: ${contact.phone.display}`}
-              className="w-fit rounded-md text-sm font-semibold leading-tight text-teal underline-offset-4 hover:underline md:hidden"
-            >
-              {contact.phone.display}
-            </a>
-          ) : null}
           <span className="hidden text-sm leading-tight text-muted-foreground md:block md:whitespace-nowrap">
             {t.header.subtitle}
           </span>
@@ -59,7 +51,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface hover:text-teal"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface hover:text-teal"
             >
               {link.label}
             </a>
@@ -70,7 +62,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
           {/* Fixed-width actions keep the language toggle in the same spot in both languages. */}
           <div className="hidden items-center gap-2 md:flex">
             {contact.phone ? (
-              <Button asChild variant="accent" size="sm" className="min-w-[7.25rem] whitespace-nowrap">
+              <Button asChild variant="accent" size="sm" className="h-11 min-w-[7.25rem] whitespace-nowrap">
                 <a href={contact.phone.href}>
                   <Phone aria-hidden="true" />
                   {t.actions.callNow}
@@ -109,7 +101,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                     <SheetClose asChild key={link.href}>
                       <a
                         href={link.href}
-                        className="rounded-md border-b border-border py-3.5 font-serif text-xl text-foreground transition-colors hover:text-teal"
+                        className="inline-flex min-h-11 items-center rounded-md border-b border-border py-3.5 font-serif text-xl text-foreground transition-colors hover:text-teal"
                       >
                         {link.label}
                       </a>

@@ -185,7 +185,7 @@
 }
 
 [data-organ] .organ-hit-sm {
-  stroke-width: 26;
+  stroke-width: 48;
 }
 
 [data-organ] .organ-hit-fill {
@@ -253,6 +253,26 @@
   stroke: var(--color-background);
   stroke-width: 4px;
   stroke-linejoin: round;
+}
+
+/* The schematic scales to the column width, so narrow screens swap in a label set drawn
+   at 20 user units to keep rendered text at or above 14px. */
+.diagram-labels-narrow {
+  display: none;
+}
+
+.diagram-labels-narrow .diagram-label {
+  font-size: 20px;
+}
+
+@media (max-width: 479px) {
+  .diagram-labels-wide {
+    display: none;
+  }
+
+  .diagram-labels-narrow {
+    display: inline;
+  }
 }
 
 .diagram-leader {

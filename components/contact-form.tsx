@@ -322,11 +322,11 @@ export function ContactForm() {
               }}
               aria-invalid={invalid("consent")}
               aria-describedby={describedBy("consent")}
-              className="mt-1 size-5 border-input"
+              className="mt-2.5 size-6 border-input"
             />
             <Label
               htmlFor={fieldId("consent")}
-              className="text-base font-normal leading-relaxed text-foreground"
+              className="inline-flex min-h-11 items-center text-base font-normal leading-relaxed text-foreground"
             >
               {t.contact.form.consent}
             </Label>
