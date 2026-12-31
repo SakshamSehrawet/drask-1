@@ -1,6 +1,6 @@
 "use client"
 
-import type { KeyboardEvent } from "react"
+import { useState, type KeyboardEvent } from "react"
 
 import type { Dictionary } from "@/lib/translations"
 
@@ -12,6 +12,63 @@ type DigestiveDiagramProps = {
   selected: OrganId | null
   onSelect: (id: OrganId) => void
   labels: Labels
+  /** Organ whose label button is hovered or focused, so its leader and organ stand out. */
+  highlighted?: OrganId | null
+}
+
+export const DIAGRAM_WIDTH = 420
+export const DIAGRAM_HEIGHT = 636
+
+export type LabelAnchor = {
+  /** Point where the leader meets the label button, in diagram units. */
+  x: number
+  y: number
+  /** Edge of the button that sits on that point. */
+  edge: "top" | "bottom" | "left" | "right"
+}
+
+export const ORGAN_ORDER: OrganId[] = [
+  "gallbladder",
+  "pancreas",
+  "upper",
+  "small",
+  "colorectal",
+]
+
+/**
+ * Label buttons are pinned by this point, so each leader keeps meeting its button at the
+ * same spot however wide the text is in English or Hindi.
+ */
+export const LABEL_ANCHORS: Record<OrganId, LabelAnchor> = {
+  gallbladder: { x: 86, y: 78, edge: "bottom" },
+  upper: { x: 258, y: 78, edge: "bottom" },
+  pancreas: { x: 322, y: 270, edge: "left" },
+  small: { x: 94, y: 552, edge: "top" },
+  colorectal: { x: 332, y: 552, edge: "top" },
+}
+
+/** Where each leader lands on the organ it labels. */
+const LEADER_TARGETS: Record<OrganId, { x: number; y: number }> = {
+  gallbladder: { x: 162, y: 238 },
+  upper: { x: 210, y: 102 },
+  pancreas: { x: 302, y: 276 },
+  small: { x: 134, y: 432 },
+  colorectal: { x: 292, y: 374 },
+}
+
+/**
+ * Straight leader from the label edge to the organ. It starts a little behind the anchor so
+ * the end is tucked under the button and the visible line touches the button's border.
+ */
+function leaderPath(id: OrganId) {
+  const anchor = LABEL_ANCHORS[id]
+  const target = LEADER_TARGETS[id]
+  const dx = anchor.x - target.x
+  const dy = anchor.y - target.y
+  const length = Math.hypot(dx, dy)
+  const startX = anchor.x + (dx / length) * 16
+  const startY = anchor.y + (dy / length) * 16
+  return `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${target.x} ${target.y}`
 }
 
 const TORSO_PATH =
@@ -41,6 +98,8 @@ const APPENDIX_PATH =
 const COLON_PATH =
   "M 100 320 L 100 226 Q 100 208 118 208 L 244 208 Q 262 208 262 226 L 262 304 C 262 322 250 334 232 340 C 214 346 198 354 190 366 L 184 404"
 
+const LEADER_IDS = Object.keys(LABEL_ANCHORS) as OrganId[]
+
 function activate(event: KeyboardEvent<SVGGElement>, action: () => void) {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault()
@@ -50,29 +109,42 @@ function activate(event: KeyboardEvent<SVGGElement>, action: () => void) {
 
 /**
  * Digestive-system schematic. Each treatable organ is a keyboard-operable toggle
- * (role="button" + aria-pressed) that mirrors the organ buttons next to it.
+ * (role="button" + aria-pressed) that mirrors its label button placed on the diagram.
  * The liver is context only and is not interactive.
  */
-export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagramProps) {
+export function DigestiveDiagram({
+  selected,
+  onSelect,
+  labels,
+  highlighted = null,
+}: DigestiveDiagramProps) {
+  const [hovered, setHovered] = useState<OrganId | null>(null)
+  const emphasized = hovered ?? highlighted
+
   const organProps = (id: OrganId) => ({
-    "data-organ": "",
+    "data-organ": id,
+    "data-emphasized": emphasized === id ? "" : undefined,
     role: "button" as const,
     tabIndex: 0,
     "aria-pressed": selected === id,
     "aria-label": labels.groups[id].name,
     onClick: () => onSelect(id),
     onKeyDown: (event: KeyboardEvent<SVGGElement>) => activate(event, () => onSelect(id)),
+    onPointerEnter: () => setHovered(id),
+    onPointerLeave: () => setHovered((current) => (current === id ? null : current)),
+    onFocus: () => setHovered(id),
+    onBlur: () => setHovered((current) => (current === id ? null : current)),
   })
 
   return (
     <svg
-      viewBox="0 0 390 540"
+      viewBox={`0 0 ${DIAGRAM_WIDTH} ${DIAGRAM_HEIGHT}`}
       role="group"
       aria-label={labels.diagramLabel}
       data-selection={selected ?? "none"}
-      className="digestive-diagram h-auto w-full max-w-[440px]"
+      className="digestive-diagram block h-auto w-full"
     >
-      <g transform="translate(15 38)">
+      <g transform="translate(30 84)">
         <path className="diagram-torso" d={TORSO_PATH} />
 
         {/* Liver is shown for orientation only; it is not one of the treatment groups. */}
@@ -133,70 +205,22 @@ export function DigestiveDiagram({ selected, onSelect, labels }: DigestiveDiagra
         </g>
       </g>
 
-      <g aria-hidden="true" className="diagram-labels diagram-labels-wide">
-        <text className="diagram-label" x="8" y="24">
-          {labels.groups.gallbladder.name}
-        </text>
-        <path className="diagram-leader" d="M 99 18 L 143 168" />
-        <circle className="diagram-leader-dot" cx="143" cy="168" r="2.5" />
-
-        <text className="diagram-label" x="384" y="24" textAnchor="end">
-          {labels.groups.upper.name}
-        </text>
-        <path className="diagram-leader" d="M 222 20 L 206 56" />
-        <circle className="diagram-leader-dot" cx="204" cy="58" r="2.5" />
-
-        <text className="diagram-label" x="386" y="222" textAnchor="end">
-          {labels.groups.pancreas.name}
-        </text>
-        <path className="diagram-leader" d="M 300 220 L 315 220" />
-        <circle className="diagram-leader-dot" cx="300" cy="220" r="2.5" />
-
-        <text className="diagram-label" x="8" y="522">
-          {labels.groups.small.name}
-        </text>
-        <path className="diagram-leader" d="M 208 514 L 115 380" />
-        <circle className="diagram-leader-dot" cx="115" cy="380" r="2.5" />
-
-        <text className="diagram-label" x="386" y="522" textAnchor="end">
-          {labels.groups.colorectal.name}
-        </text>
-        <path className="diagram-leader" d="M 271 512 L 277 344" />
-        <circle className="diagram-leader-dot" cx="277" cy="344" r="2.5" />
-      </g>
-
-      <g aria-hidden="true" className="diagram-labels diagram-labels-narrow">
-        <text className="diagram-label" x="6" y="26">
-          {labels.groups.gallbladder.name}
-        </text>
-        <path className="diagram-leader" d="M 99 20 L 143 168" />
-        <circle className="diagram-leader-dot" cx="143" cy="168" r="2.5" />
-
-        <text className="diagram-label" x="384" y="26" textAnchor="end">
-          {labels.groups.upper.name}
-        </text>
-        <path className="diagram-leader" d="M 222 22 L 206 56" />
-        <circle className="diagram-leader-dot" cx="204" cy="58" r="2.5" />
-
-        <text className="diagram-label" x="384" y="226" textAnchor="end">
-          {labels.groups.pancreas.name}
-        </text>
-        <path className="diagram-leader" d="M 300 224 L 315 224" />
-        <circle className="diagram-leader-dot" cx="300" cy="224" r="2.5" />
-
-        {labels.diagramLines.small.map((line, index) => (
-          <text key={line} className="diagram-label" x="6" y={504 + index * 25}>
-            {line}
-          </text>
+      <g aria-hidden="true" className="diagram-leaders">
+        {LEADER_IDS.map((id) => (
+          <g
+            key={id}
+            data-active={selected === id ? "" : undefined}
+            data-emphasized={emphasized === id ? "" : undefined}
+          >
+            <path className="diagram-leader" d={leaderPath(id)} />
+            <circle
+              className="diagram-leader-dot"
+              cx={LEADER_TARGETS[id].x}
+              cy={LEADER_TARGETS[id].y}
+              r="2.5"
+            />
+          </g>
         ))}
-        <path className="diagram-leader" d="M 150 496 L 115 380" />
-        <circle className="diagram-leader-dot" cx="115" cy="380" r="2.5" />
-
-        <text className="diagram-label" x="384" y="504" textAnchor="end">
-          {labels.groups.colorectal.name}
-        </text>
-        <path className="diagram-leader" d="M 271 496 L 277 344" />
-        <circle className="diagram-leader-dot" cx="277" cy="344" r="2.5" />
       </g>
     </svg>
   )

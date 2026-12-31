@@ -1,9 +1,17 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type CSSProperties } from "react"
 import { X } from "lucide-react"
 
-import { DigestiveDiagram, type OrganId } from "@/components/digestive-diagram"
+import {
+  DigestiveDiagram,
+  DIAGRAM_HEIGHT,
+  DIAGRAM_WIDTH,
+  LABEL_ANCHORS,
+  ORGAN_ORDER,
+  type LabelAnchor,
+  type OrganId,
+} from "@/components/digestive-diagram"
 import { useLocale } from "@/components/locale-provider"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -14,20 +22,38 @@ type GroupId = OrganId | "hernia"
 type Group = Dictionary["treatments"]["groups"][GroupId]
 type TreatmentsLabels = Dictionary["treatments"]
 
-const GROUP_ORDER: GroupId[] = [
-  "gallbladder",
-  "pancreas",
-  "upper",
-  "small",
-  "colorectal",
-  "hernia",
-]
-
 /**
  * Below lg the diagram fills the screen on its own, so the explanation opens in a bottom
  * sheet over it instead of sitting further down the page.
  */
 const COMPACT_QUERY = "(max-width: 1023px)"
+
+/** Long labels wrap rather than spreading over the diagram; short ones stay on one line. */
+const LABEL_MAX_WIDTH: Record<OrganId, string> = {
+  gallbladder: "max-w-[160px]",
+  pancreas: "max-w-[160px]",
+  upper: "max-w-[116px]",
+  small: "max-w-[140px]",
+  colorectal: "max-w-[160px]",
+}
+
+/**
+ * Pins the button so the edge that faces the diagram sits exactly on the leader's anchor
+ * point. Text width does not move that edge, so the leader meets the button in either language.
+ */
+function anchorStyle({ x, y, edge }: LabelAnchor): CSSProperties {
+  const left = `${(x / DIAGRAM_WIDTH) * 100}%`
+  const top = `${(y / DIAGRAM_HEIGHT) * 100}%`
+  const transform =
+    edge === "bottom"
+      ? "translate(-50%, -100%)"
+      : edge === "top"
+        ? "translate(-50%, 0)"
+        : edge === "left"
+          ? "translate(0, -50%)"
+          : "translate(-100%, -50%)"
+  return { left, top, transform }
+}
 
 function TreatmentDetail({
   group,
@@ -71,6 +97,7 @@ function TreatmentDetail({
 export function TreatmentsExplorer() {
   const { t } = useLocale()
   const [selected, setSelected] = useState<GroupId>("gallbladder")
+  const [hovered, setHovered] = useState<OrganId | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
   const isCompact = useMediaQuery(COMPACT_QUERY)
   const group = t.treatments.groups[selected]
@@ -80,6 +107,7 @@ export function TreatmentsExplorer() {
 
   const selectGroup = (id: GroupId) => {
     setSelected(id)
+    setHovered(null)
     if (isCompact) setSheetOpen(true)
   }
 
@@ -89,62 +117,41 @@ export function TreatmentsExplorer() {
         <p id="diagram-hint" className="text-pretty text-base text-muted-foreground">
           {t.treatments.diagramHint}
         </p>
-        <div className="mt-4 flex justify-center">
-          <DigestiveDiagram
-            selected={diagramSelection}
-            onSelect={selectGroup}
-            labels={t.treatments}
-          />
-        </div>
 
-        <div
-          role="group"
-          aria-label={t.treatments.listLabel}
-          className="mt-5 flex flex-wrap justify-center gap-2 lg:hidden"
-        >
-          {GROUP_ORDER.map((id) => {
-            const active = selected === id
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={active}
-                aria-controls={controlsId}
-                onClick={() => selectGroup(id)}
-                className={cn(
-                  "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors",
-                  active
-                    ? "border-teal bg-teal text-background"
-                    : "border-border bg-background text-foreground hover:border-teal/60 hover:bg-surface",
-                )}
-              >
-                {t.treatments.groups[id].name}
-              </button>
-            )
-          })}
-        </div>
-      </div>
+        <div className="mt-4 flex flex-col items-center">
+          <div className="relative w-full max-w-[440px]">
+            <DigestiveDiagram
+              selected={diagramSelection}
+              onSelect={selectGroup}
+              labels={t.treatments}
+              highlighted={hovered}
+            />
 
-      <div className="hidden flex-col gap-6 lg:flex">
-        <div>
-          <h3 id="treatments-list-label" className="sr-only">
-            {t.treatments.listLabel}
-          </h3>
-          <ul
-            aria-labelledby="treatments-list-label"
-            className="grid auto-rows-fr grid-cols-3 gap-2"
-          >
-            {GROUP_ORDER.map((id) => {
-              const active = selected === id
-              return (
-                <li key={id} className="h-full">
+            <div
+              role="group"
+              aria-label={t.treatments.listLabel}
+              className="pointer-events-none absolute inset-0"
+            >
+              {ORGAN_ORDER.map((id) => {
+                const active = selected === id
+                return (
                   <button
+                    key={id}
                     type="button"
+                    data-group={id}
                     aria-pressed={active}
                     aria-controls={controlsId}
                     onClick={() => selectGroup(id)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setHovered(id)
+                    }}
+                    onPointerLeave={() => setHovered((current) => (current === id ? null : current))}
+                    onFocus={() => setHovered(id)}
+                    onBlur={() => setHovered((current) => (current === id ? null : current))}
+                    style={anchorStyle(LABEL_ANCHORS[id])}
                     className={cn(
-                      "flex h-full min-h-14 w-full items-center rounded-lg border px-4 py-3 text-left text-base font-medium leading-snug transition-colors",
+                      "pointer-events-auto absolute w-max rounded-lg border px-2.5 py-1.5 text-center text-balance text-sm font-medium leading-tight shadow-sm transition-colors",
+                      LABEL_MAX_WIDTH[id],
                       active
                         ? "border-teal bg-teal text-background"
                         : "border-border bg-background text-foreground hover:border-teal/60 hover:bg-surface",
@@ -152,18 +159,31 @@ export function TreatmentsExplorer() {
                   >
                     {t.treatments.groups[id].name}
                   </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+                )
+              })}
+            </div>
+          </div>
 
-        <div
-          id="treatments-detail"
-          aria-live="polite"
-          aria-atomic="true"
-          className="rounded-lg border border-border bg-surface p-5 md:p-6"
-        >
+          {/* Hernia has no organ in the schematic, so its label sits just below it. */}
+          <button
+            type="button"
+            aria-pressed={selected === "hernia"}
+            aria-controls={controlsId}
+            onClick={() => selectGroup("hernia")}
+            className={cn(
+              "mt-3 inline-flex items-center justify-center rounded-lg border px-4 py-1.5 text-sm font-medium leading-tight shadow-sm transition-colors",
+              selected === "hernia"
+                ? "border-teal bg-teal text-background"
+                : "border-border bg-background text-foreground hover:border-teal/60 hover:bg-surface",
+            )}
+          >
+            {t.treatments.groups.hernia.name}
+          </button>
+        </div>
+      </div>
+
+      <div id="treatments-detail" aria-live="polite" aria-atomic="true" className="hidden lg:block">
+        <div className="sticky top-28 rounded-lg border border-border bg-surface p-5 md:p-6">
           <h3 className="font-serif text-2xl text-foreground">{group.name}</h3>
           <TreatmentDetail group={group} labels={t.treatments} className="mt-4 gap-4" />
         </div>

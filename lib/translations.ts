@@ -55,11 +55,7 @@ export const en = {
     intro:
       "Conditions of the digestive system, treated with laparoscopic, robotic and open surgery.",
     diagramLabel: "Schematic diagram of the digestive system",
-    diagramHint: "Select an organ",
-    /* Narrow screens use a larger type size, so the long label wraps onto two lines. */
-    diagramLines: {
-      small: ["Small intestine", "and appendix"],
-    },
+    diagramHint: "Select an organ or condition",
     listLabel: "Organs and conditions",
     conditionsLabel: "Conditions",
     surgeriesLabel: "Surgeries",
@@ -275,10 +271,7 @@ export const hi: Dictionary = {
     intro:
       "पाचन तंत्र के रोग, जिनका इलाज लैप्रोस्कोपिक, रोबोटिक और ओपन सर्जरी से किया जाता है।",
     diagramLabel: "पाचन तंत्र का सरल चित्र",
-    diagramHint: "अंग चुनें",
-    diagramLines: {
-      small: ["छोटी आंत और अपेंडिक्स"],
-    },
+    diagramHint: "अंग या समस्या चुनें",
     listLabel: "अंग और रोग",
     conditionsLabel: "रोग",
     surgeriesLabel: "सर्जरी",

@@ -193,11 +193,13 @@
   pointer-events: fill;
 }
 
-[data-organ]:hover .organ-fill {
+[data-organ]:hover .organ-fill,
+[data-organ][data-emphasized] .organ-fill {
   fill: color-mix(in srgb, var(--color-teal) 28%, var(--color-background));
 }
 
-[data-organ]:hover .organ-tube {
+[data-organ]:hover .organ-tube,
+[data-organ][data-emphasized] .organ-tube {
   stroke: color-mix(in srgb, var(--color-teal) 48%, var(--color-background));
 }
 
@@ -240,39 +242,9 @@
   stroke-width: 3;
 }
 
-.diagram-labels {
+/* Leaders run from each label button to its organ; the buttons themselves are HTML. */
+.diagram-leaders {
   pointer-events: none;
-}
-
-.diagram-label {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 600;
-  fill: var(--color-foreground);
-  paint-order: stroke;
-  stroke: var(--color-background);
-  stroke-width: 4px;
-  stroke-linejoin: round;
-}
-
-/* The schematic scales to the column width, so narrow screens swap in a label set drawn
-   at 20 user units to keep rendered text at or above 14px. */
-.diagram-labels-narrow {
-  display: none;
-}
-
-.diagram-labels-narrow .diagram-label {
-  font-size: 20px;
-}
-
-@media (max-width: 479px) {
-  .diagram-labels-wide {
-    display: none;
-  }
-
-  .diagram-labels-narrow {
-    display: inline;
-  }
 }
 
 .diagram-leader {
@@ -281,9 +253,26 @@
   stroke-width: 1.4;
   stroke-dasharray: 3 4;
   opacity: 0.55;
+  transition: opacity 150ms ease, stroke-width 150ms ease;
 }
 
 .diagram-leader-dot {
   fill: var(--color-teal);
   opacity: 0.55;
+  transition: opacity 150ms ease;
+}
+
+.diagram-leaders g[data-emphasized] .diagram-leader,
+.diagram-leaders g[data-emphasized] .diagram-leader-dot {
+  opacity: 0.85;
+}
+
+.diagram-leaders g[data-active] .diagram-leader {
+  opacity: 1;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.diagram-leaders g[data-active] .diagram-leader-dot {
+  opacity: 1;
 }
