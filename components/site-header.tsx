@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { CalendarPlus, Menu, MessageCircle, Phone } from "lucide-react"
+import { Mail, Menu, MessageCircle, Phone } from "lucide-react"
 
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLocale } from "@/components/locale-provider"
@@ -14,13 +14,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { bookLinkProps, externalLinkProps } from "@/lib/contact-props"
+import { externalLinkProps } from "@/lib/contact-props"
 import type { PublicContact } from "@/lib/site-config"
 
 export function SiteHeader({ contact }: { contact: PublicContact }) {
   const { t } = useLocale()
   const [menuOpen, setMenuOpen] = useState(false)
-  const bookProps = bookLinkProps(contact)
 
   const links = [
     { href: "#treatments", label: t.nav.treatments },
@@ -56,27 +55,25 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageToggle />
-
+          {/* Fixed-width actions keep the language toggle in the same spot in both languages. */}
           <div className="hidden items-center gap-2 md:flex">
             {contact.phone ? (
-              <Button asChild variant="accent" size="sm">
+              <Button asChild variant="accent" size="sm" className="min-w-[7.25rem]">
                 <a href={contact.phone.href}>
                   <Phone aria-hidden="true" />
                   {t.actions.call}
                 </a>
               </Button>
             ) : null}
-            <Button asChild variant="accent" size="sm">
-              <a {...bookProps}>
-                <CalendarPlus aria-hidden="true" />
-                {t.actions.book}
-                {contact.bookIsExternal ? (
-                  <span className="sr-only">{t.actions.opensInNewTab}</span>
-                ) : null}
+            <Button asChild variant="accent" size="sm" className="min-w-[8.25rem]">
+              <a href="#contact">
+                <Mail aria-hidden="true" />
+                {t.actions.contact}
               </a>
             </Button>
           </div>
+
+          <LanguageToggle />
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
@@ -131,15 +128,14 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                       </a>
                     </Button>
                   ) : null}
-                  <Button asChild variant="accent" size="lg">
-                    <a {...bookProps}>
-                      <CalendarPlus aria-hidden="true" />
-                      {t.actions.bookAppointment}
-                      {contact.bookIsExternal ? (
-                        <span className="sr-only">{t.actions.opensInNewTab}</span>
-                      ) : null}
-                    </a>
-                  </Button>
+                  <SheetClose asChild>
+                    <Button asChild variant="accent" size="lg">
+                      <a href="#contact">
+                        <Mail aria-hidden="true" />
+                        {t.actions.contact}
+                      </a>
+                    </Button>
+                  </SheetClose>
                 </div>
               </div>
             </SheetContent>

@@ -1,15 +1,13 @@
 "use client"
 
-import { CalendarPlus, MessageCircle, Phone } from "lucide-react"
+import { Mail, Phone } from "lucide-react"
 
 import { useLocale } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
-import { bookLinkProps, externalLinkProps } from "@/lib/contact-props"
 import type { PublicContact } from "@/lib/site-config"
 
 export function MobileActionBar({ contact }: { contact: PublicContact }) {
   const { t } = useLocale()
-  const bookProps = bookLinkProps(contact)
 
   return (
     <div
@@ -25,26 +23,10 @@ export function MobileActionBar({ contact }: { contact: PublicContact }) {
             </a>
           </Button>
         ) : null}
-        {contact.whatsapp ? (
-          <Button
-            asChild
-            variant="outline"
-            className="h-14 flex-1 flex-col gap-0.5 border-border px-2 py-1 text-sm text-foreground"
-          >
-            <a {...externalLinkProps(contact.whatsapp.href)}>
-              <MessageCircle aria-hidden="true" className="size-5" />
-              {t.actions.whatsapp}
-              <span className="sr-only">{t.actions.opensInNewTab}</span>
-            </a>
-          </Button>
-        ) : null}
         <Button asChild variant="accent" className="h-14 flex-1 flex-col gap-0.5 px-2 py-1 text-sm">
-          <a {...bookProps}>
-            <CalendarPlus aria-hidden="true" className="size-5" />
-            {t.actions.book}
-            {contact.bookIsExternal ? (
-              <span className="sr-only">{t.actions.opensInNewTab}</span>
-            ) : null}
+          <a href="#contact">
+            <Mail aria-hidden="true" className="size-5" />
+            {t.actions.contact}
           </a>
         </Button>
       </div>

@@ -1,15 +1,12 @@
 import Image from "next/image"
-import { CalendarPlus, Phone } from "lucide-react"
+import { Mail, Phone } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { bookLinkProps } from "@/lib/contact-props"
 import { profilePhoto } from "@/lib/content"
 import type { PublicContact } from "@/lib/site-config"
 import type { Dictionary } from "@/lib/translations"
 
 export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicContact }) {
-  const bookProps = bookLinkProps(contact)
-
   return (
     <section id="top" className="on-teal bg-teal text-background">
       <div className="mx-auto max-w-6xl px-5 pb-12 pt-10 md:px-8 md:pb-20 md:pt-20">
@@ -29,12 +26,9 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
-                <a {...bookProps}>
-                  <CalendarPlus aria-hidden="true" />
-                  {t.actions.bookAppointment}
-                  {contact.bookIsExternal ? (
-                    <span className="sr-only">{t.actions.opensInNewTab}</span>
-                  ) : null}
+                <a href="#contact">
+                  <Mail aria-hidden="true" />
+                  {t.actions.contact}
                 </a>
               </Button>
               {contact.phone ? (

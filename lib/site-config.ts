@@ -7,9 +7,6 @@ export type PublicContact = {
   bookingUrl: string | null
   experience: string | null
   address: string | null
-  /** Where Book buttons point: booking URL, else phone number, else the contact form. */
-  bookHref: string
-  bookIsExternal: boolean
 }
 
 function raw(key: string): string {
@@ -72,8 +69,6 @@ export const contact: PublicContact = {
   bookingUrl,
   experience,
   address,
-  bookHref: bookingUrl ?? phone?.href ?? "#contact",
-  bookIsExternal: Boolean(bookingUrl),
 }
 
 const mailDomain = cleanEnvValue(raw("RESEND_EMAIL_DOMAIN"))

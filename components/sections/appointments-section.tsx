@@ -1,9 +1,9 @@
-import { CalendarPlus, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 
 import { LazyMap } from "@/components/lazy-map"
 import { Button } from "@/components/ui/button"
 import { hospital } from "@/lib/content"
-import { bookLinkProps, externalLinkProps } from "@/lib/contact-props"
+import { externalLinkProps } from "@/lib/contact-props"
 import type { PublicContact } from "@/lib/site-config"
 import type { Dictionary } from "@/lib/translations"
 
@@ -14,8 +14,6 @@ export function AppointmentsSection({
   t: Dictionary
   contact: PublicContact
 }) {
-  const bookProps = bookLinkProps(contact)
-
   return (
     <section id="appointments" className="scroll-mt-24 bg-background">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
@@ -80,12 +78,9 @@ export function AppointmentsSection({
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
-                <a {...bookProps}>
-                  <CalendarPlus aria-hidden="true" />
-                  {t.actions.bookAppointment}
-                  {contact.bookIsExternal ? (
-                    <span className="sr-only">{t.actions.opensInNewTab}</span>
-                  ) : null}
+                <a href="#contact">
+                  <Mail aria-hidden="true" />
+                  {t.actions.contact}
                 </a>
               </Button>
               {contact.phone ? (

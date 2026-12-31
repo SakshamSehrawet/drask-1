@@ -25,8 +25,7 @@ export const en = {
   },
   actions: {
     call: "Call",
-    book: "Book",
-    bookAppointment: "Book appointment",
+    contact: "Contact",
     whatsapp: "WhatsApp",
     chatOnWhatsApp: "Chat on WhatsApp",
     directions: "Get directions",
@@ -54,9 +53,10 @@ export const en = {
     intro:
       "Conditions of the digestive system, treated with laparoscopic, robotic and open surgery.",
     diagramLabel: "Schematic diagram of the digestive system",
-    diagramHint: "Tap an organ to see the conditions treated and the surgery offered.",
+    diagramHint:
+      "Tap an organ, or use the buttons below, to see the conditions treated and the surgery offered.",
+    diagramMoreLabel: "Hernia and other conditions",
     listLabel: "Organs and conditions",
-    herniaNote: "Hernia is listed as a separate button because it is not an organ.",
     conditionsLabel: "Conditions",
     surgeriesLabel: "Surgeries",
     groups: {
@@ -92,6 +92,18 @@ export const en = {
         name: "Hernia",
         conditions: ["Laparoscopic and complex hernias"],
         surgeries: ["Laparoscopic hernia repair", "Complex hernia repair"],
+      },
+      others: {
+        name: "Other conditions",
+        conditions: [
+          "GI cancers of the digestive system",
+          "Acute abdominal emergencies",
+        ],
+        surgeries: [
+          "Laparoscopic and robotic surgery",
+          "GI cancer surgery",
+          "Emergency GI surgery",
+        ],
       },
     },
     cards: {
@@ -238,8 +250,7 @@ export const hi: Dictionary = {
   },
   actions: {
     call: "कॉल करें",
-    book: "बुक करें",
-    bookAppointment: "अपॉइंटमेंट बुक करें",
+    contact: "संपर्क करें",
     whatsapp: "व्हाट्सऐप",
     chatOnWhatsApp: "व्हाट्सऐप पर चैट करें",
     directions: "रास्ता देखें",
@@ -267,9 +278,10 @@ export const hi: Dictionary = {
     intro:
       "पाचन तंत्र के रोग, जिनका इलाज लैप्रोस्कोपिक, रोबोटिक और ओपन सर्जरी से किया जाता है।",
     diagramLabel: "पाचन तंत्र का सरल चित्र",
-    diagramHint: "किसी अंग पर टैप करें और देखें कि किन रोगों का इलाज और कौन-सी सर्जरी की जाती है।",
+    diagramHint:
+      "किसी अंग पर टैप करें, या नीचे दिए बटन दबाएँ, और देखें कि किन रोगों का इलाज और कौन-सी सर्जरी की जाती है।",
+    diagramMoreLabel: "हर्निया और अन्य समस्याएँ",
     listLabel: "अंग और रोग",
-    herniaNote: "हर्निया अलग बटन में है क्योंकि यह कोई अंग नहीं है।",
     conditionsLabel: "रोग",
     surgeriesLabel: "सर्जरी",
     groups: {
@@ -302,6 +314,15 @@ export const hi: Dictionary = {
         name: "हर्निया",
         conditions: ["लैप्रोस्कोपिक और जटिल हर्निया"],
         surgeries: ["लैप्रोस्कोपिक हर्निया रिपेयर", "जटिल हर्निया रिपेयर"],
+      },
+      others: {
+        name: "अन्य समस्याएँ",
+        conditions: ["पाचन तंत्र के जीआई कैंसर", "पेट की तीव्र आपात स्थितियाँ"],
+        surgeries: [
+          "लैप्रोस्कोपिक और रोबोटिक सर्जरी",
+          "जीआई कैंसर सर्जरी",
+          "आपातकालीन जीआई सर्जरी",
+        ],
       },
     },
     cards: {
