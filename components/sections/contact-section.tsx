@@ -88,7 +88,7 @@ export function ContactSection({
                   <address className="text-base not-italic text-foreground">
                     {hospital.name}
                     <br />
-                    {contact.address ?? hospital.city}
+                    {contact.address ?? hospital.address}
                   </address>
                 </dd>
               </div>

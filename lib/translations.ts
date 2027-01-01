@@ -64,8 +64,6 @@ export const en = {
     filterCancer: "GI cancer care",
     cancerTag: "GI cancer care",
     cancerLegend: "GI cancer and onco-surgery",
-    revealDeep: "Reveal deeper organs",
-    herniaMarkers: "Hernia areas",
     listLabel: "Organs and areas",
     conditionsHeading: "Conditions",
     proceduresHeading: "Surgeries and procedures",
@@ -82,7 +80,7 @@ export const en = {
   about: {
     heading: "About Dr. Khod",
     paragraphs: [
-      "Dr. Anoop Singh Khod is a surgical gastroenterologist in Hisar, Haryana, specialising in laparoscopic and robotic gastrointestinal surgery, GI oncosurgery and advanced minimally invasive procedures. He is a consultant in surgical gastroenterology at Shanti Devi GI Institute & Advanced Endoscopy Centre, Hisar.",
+      "Dr. Anoop Singh Khod is a surgical gastroenterologist in Hisar, Haryana, specialising in laparoscopic and robotic gastrointestinal surgery, GI oncosurgery and advanced minimally invasive procedures. He practises surgical gastroenterology at Ravindra Hospital, Hisar.",
       "He treats complex conditions of the stomach, intestines, liver, gallbladder, pancreas and colorectal system, both benign and malignant. His approach combines modern surgical technology with evidence-based practice, so patients recover faster with minimal discomfort.",
       "He is actively involved in academic research, clinical training and continuing medical education, and his peer-reviewed publications include work in the Journal of Minimal Access Surgery, Annals of Surgical Oncology and HPB.",
     ],
@@ -174,6 +172,12 @@ export const en = {
       notConfigured: "Messages cannot be sent right now. Please call the clinic.",
     },
   },
+  follow: {
+    heading: "Follow Dr. Khod",
+    intro: "Health tips and clinic updates on social media.",
+    instagram: "Follow on Instagram",
+    facebook: "Follow on Facebook",
+  },
   footer: {
     explore: "Explore",
     contactHeading: "Contact",
@@ -249,8 +253,6 @@ export const hi: Dictionary = {
     filterCancer: "जीआई कैंसर देखभाल",
     cancerTag: "जीआई कैंसर देखभाल",
     cancerLegend: "जीआई कैंसर व ऑन्को-सर्जरी",
-    revealDeep: "गहरे अंग दिखाएँ",
-    herniaMarkers: "हर्निया के हिस्से",
     listLabel: "अंग और हिस्से",
     conditionsHeading: "रोग",
     proceduresHeading: "सर्जरी और प्रक्रियाएँ",
@@ -267,7 +269,7 @@ export const hi: Dictionary = {
   about: {
     heading: "डॉ. खोड के बारे में",
     paragraphs: [
-      "डॉ. अनूप सिंह खोड हिसार, हरियाणा में सर्जिकल गैस्ट्रोएंटेरोलॉजिस्ट हैं। वे लैप्रोस्कोपिक और रोबोटिक जीआई सर्जरी, जीआई ऑन्कोसर्जरी और उन्नत न्यूनतम इनवेसिव प्रक्रियाओं में विशेषज्ञ हैं। वे शांति देवी जीआई इंस्टीट्यूट एंड एडवांस्ड एंडोस्कोपी सेंटर, हिसार में सर्जिकल गैस्ट्रोएंटरोलॉजी के सलाहकार हैं।",
+      "डॉ. अनूप सिंह खोड हिसार, हरियाणा में सर्जिकल गैस्ट्रोएंटेरोलॉजिस्ट हैं। वे लैप्रोस्कोपिक और रोबोटिक जीआई सर्जरी, जीआई ऑन्कोसर्जरी और उन्नत न्यूनतम इनवेसिव प्रक्रियाओं में विशेषज्ञ हैं। वे रविंद्र हॉस्पिटल, हिसार में सर्जिकल गैस्ट्रोएंटरोलॉजी की प्रैक्टिस करते हैं।",
       "वे पेट, आंतों, लीवर, पित्ताशय, अग्न्याशय और कोलोरेक्टल तंत्र की जटिल समस्याओं का इलाज करते हैं, चाहे वे सामान्य हों या कैंसर। वे आधुनिक सर्जिकल तकनीक को साक्ष्य-आधारित तरीकों के साथ जोड़ते हैं, जिससे मरीज़ जल्दी ठीक होते हैं और परेशानी कम होती है।",
       "वे शैक्षणिक शोध, क्लिनिकल प्रशिक्षण और निरंतर चिकित्सा शिक्षा से सक्रिय रूप से जुड़े हैं। उनके सहकर्मी-समीक्षित प्रकाशन Journal of Minimal Access Surgery, Annals of Surgical Oncology और HPB जैसी पत्रिकाओं में आए हैं।",
     ],
@@ -358,6 +360,12 @@ export const hi: Dictionary = {
       sendFailed: "संदेश नहीं भेजा जा सका। कृपया पुनः प्रयास करें या कॉल करें।",
       notConfigured: "अभी संदेश नहीं भेजे जा सकते। कृपया क्लिनिक को कॉल करें।",
     },
+  },
+  follow: {
+    heading: "डॉ. खोड को फ़ॉलो करें",
+    intro: "सोशल मीडिया पर स्वास्थ्य सुझाव और क्लिनिक अपडेट।",
+    instagram: "इंस्टाग्राम पर फ़ॉलो करें",
+    facebook: "फ़ेसबुक पर फ़ॉलो करें",
   },
   footer: {
     explore: "ज़रूरी लिंक",

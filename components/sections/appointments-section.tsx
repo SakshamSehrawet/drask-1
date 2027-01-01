@@ -32,7 +32,7 @@ export function AppointmentsSection({
                 {t.appointments.addressLabel}
               </p>
               <address className="mt-0.5 text-lg not-italic text-foreground">
-                {contact.address ?? hospital.city}
+                {contact.address ?? hospital.address}
               </address>
               {contact.phone ? (
                 <p className="mt-1.5">

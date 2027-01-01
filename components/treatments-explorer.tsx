@@ -205,8 +205,6 @@ export function TreatmentsExplorer({
   const [cancerOnly, setCancerOnly] = useState(false)
   const [selectedId, setSelectedId] = useState<OrganId>(organOrder[0] ?? "liver")
   const [hoveredId, setHoveredId] = useState<OrganId | null>(null)
-  const [revealDeep, setRevealDeep] = useState(true)
-  const [showHernia, setShowHernia] = useState(true)
   const [sheetOpen, setSheetOpen] = useState(false)
 
   const isCompact = useMediaQuery(COMPACT_QUERY)
@@ -248,7 +246,6 @@ export function TreatmentsExplorer({
   const select = (id: OrganId) => {
     setSelectedId(id)
     setHoveredId(null)
-    if (id === "hernia") setShowHernia(true)
     // Choosing an organ that the current filter hides means the visitor wants to see it.
     if (isFiltered && !matchedSet.has(id)) {
       setQuery("")
@@ -260,7 +257,6 @@ export function TreatmentsExplorer({
   const step = (direction: -1 | 1) => {
     const next = stepList[(stepIndex + direction + stepList.length) % stepList.length]
     setSelectedId(next)
-    if (next === "hernia") setShowHernia(true)
   }
 
   return (
@@ -310,8 +306,6 @@ export function TreatmentsExplorer({
               hoveredId={hoveredId}
               matchedIds={matchedSet}
               isFiltered={isFiltered}
-              revealDeep={revealDeep}
-              showHernia={showHernia}
               labels={labels}
               controlsId={controlsId}
               onSelect={select}
@@ -319,24 +313,10 @@ export function TreatmentsExplorer({
             />
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/70 px-1 pt-3">
-            <div className="flex flex-wrap gap-2">
-              <TogglePill
-                pressed={revealDeep}
-                onClick={() => setRevealDeep((value) => !value)}
-                label={labels.revealDeep}
-              />
-              <TogglePill
-                pressed={showHernia}
-                onClick={() => setShowHernia((value) => !value)}
-                label={labels.herniaMarkers}
-              />
-            </div>
-            <p className="inline-flex items-center gap-1.5 pr-1 text-xs text-muted-foreground">
-              <Star aria-hidden="true" className="size-3 text-accent" fill="currentColor" />
-              {labels.cancerLegend}
-            </p>
-          </div>
+          <p className="mt-3 flex items-center gap-1.5 border-t border-border/70 px-1 pt-3 text-xs text-muted-foreground">
+            <Star aria-hidden="true" className="size-3 text-accent" fill="currentColor" />
+            {labels.cancerLegend}
+          </p>
         </div>
 
         <div>
@@ -461,32 +441,6 @@ function FilterPill({
       )}
     >
       {children}
-    </button>
-  )
-}
-
-function TogglePill({
-  pressed,
-  onClick,
-  label,
-}: {
-  pressed: boolean
-  onClick: () => void
-  label: string
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cn(
-        "inline-flex min-h-11 items-center rounded-full border px-3 text-sm transition-colors",
-        pressed
-          ? "border-teal/40 bg-background text-teal"
-          : "border-transparent text-muted-foreground hover:bg-background hover:text-foreground",
-      )}
-    >
-      {label}
     </button>
   )
 }

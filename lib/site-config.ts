@@ -1,5 +1,10 @@
 export type PhoneLink = { display: string; href: string }
 
+export type SocialLinks = {
+  instagram: string | null
+  facebook: string | null
+}
+
 export type PublicContact = {
   phone: PhoneLink | null
   whatsapp: PhoneLink | null
@@ -52,9 +57,27 @@ function toAddress(value: string): string | null {
   return value.length >= 8 && !value.includes("[") ? value : null
 }
 
+/** Accepts a full profile URL or a bare handle such as "@drkhod". */
+function toSocialUrl(value: string, platform: "instagram.com" | "facebook.com"): string | null {
+  if (!value) return null
+  const candidate = /^https?:\/\//i.test(value)
+    ? value
+    : `https://www.${platform}/${value.replace(/^@/, "")}`
+  try {
+    const url = new URL(candidate)
+    const allowed = platform === "instagram.com" ? ["instagram.com"] : ["facebook.com", "fb.com"]
+    const hostMatches = allowed.some(
+      (host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
+    )
+    return url.protocol === "https:" && hostMatches ? url.toString() : null
+  } catch {
+    return null
+  }
+}
+
 const DEFAULT_PHONE = "+91 98875 10709"
 const DEFAULT_ADDRESS =
-  "Ravindra Hospital, Dayanand Colony, New Model Town Extension, New Model Town, Hisar, Haryana 125001"
+  "Dayanand Colony, New Model Town Extension, New Model Town, Hisar, Haryana 125001"
 
 const phoneRaw = cleanEnvValue(raw("PHONE")) || DEFAULT_PHONE
 const whatsappRaw = cleanEnvValue(raw("WHATSAPP"))
@@ -73,6 +96,11 @@ export const contact: PublicContact = {
   bookingUrl,
   experience,
   address,
+}
+
+export const social: SocialLinks = {
+  instagram: toSocialUrl(cleanEnvValue(raw("INSTAGRAM_URL")), "instagram.com"),
+  facebook: toSocialUrl(cleanEnvValue(raw("FACEBOOK_URL")), "facebook.com"),
 }
 
 const mailDomain = cleanEnvValue(raw("RESEND_EMAIL_DOMAIN"))

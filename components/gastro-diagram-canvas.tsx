@@ -30,8 +30,6 @@ type GastroDiagramCanvasProps = {
   hoveredId: OrganId | null
   matchedIds: Set<OrganId>
   isFiltered: boolean
-  revealDeep: boolean
-  showHernia: boolean
   /** Accessible name for the whole illustration. */
   label: string
   className?: string
@@ -66,8 +64,6 @@ export function GastroDiagramCanvas({
   hoveredId,
   matchedIds,
   isFiltered,
-  revealDeep,
-  showHernia,
   label,
   className,
   onSelect,
@@ -135,19 +131,14 @@ export function GastroDiagramCanvas({
       })
     }
 
-    // Hiding the hernia zones wins over the dimming above, wherever the selection is.
-    if (!showHernia && activeId !== "hernia") {
-      rules.push(`${scope} [data-organ="hernia"] { opacity: 0 !important; pointer-events: none !important; }`)
-    }
-
     // Fade the structures that sit in front of the organ being inspected.
-    if (revealDeep && activeId === "pancreas") {
+    if (activeId === "pancreas") {
       rules.push(`${scope} [data-organ="stomach"] { opacity: 0.3 !important; }`)
     }
-    if (revealDeep && activeId === "gallbladder") {
+    if (activeId === "gallbladder") {
       rules.push(`${scope} [data-organ="liver"] { opacity: 0.45 !important; }`)
     }
-    if (revealDeep && activeId === "small-intestine") {
+    if (activeId === "small-intestine") {
       rules.push(`${scope} [data-organ="colon"] { opacity: 0.5 !important; }`)
     }
 
@@ -162,15 +153,7 @@ export function GastroDiagramCanvas({
     )
 
     return rules.join("\n")
-  }, [
-    hostId,
-    hoveredId,
-    selectedId,
-    matchedIds,
-    isFiltered,
-    revealDeep,
-    showHernia,
-  ])
+  }, [hostId, hoveredId, selectedId, matchedIds, isFiltered])
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return

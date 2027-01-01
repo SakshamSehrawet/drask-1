@@ -48,8 +48,6 @@ type OrganDiagramProps = {
   hoveredId: OrganId | null
   matchedIds: Set<OrganId>
   isFiltered: boolean
-  revealDeep: boolean
-  showHernia: boolean
   labels: Dictionary["treatments"]
   /** Id of the panel the label buttons control, so assistive tech links them. */
   controlsId?: string
@@ -66,8 +64,6 @@ export function OrganDiagram({
   hoveredId,
   matchedIds,
   isFiltered,
-  revealDeep,
-  showHernia,
   labels,
   controlsId,
   onSelect,
@@ -91,8 +87,6 @@ export function OrganDiagram({
             hoveredId={hoveredId}
             matchedIds={matchedIds}
             isFiltered={isFiltered}
-            revealDeep={revealDeep}
-            showHernia={showHernia}
             label={labels.diagramLabel}
             className="absolute inset-0"
             onSelect={onSelect}
@@ -120,7 +114,6 @@ export function OrganDiagram({
                   className={cn(
                     "transition-opacity duration-150",
                     !isMatched && !isActive && "opacity-35",
-                    id === "hernia" && !showHernia && !isActive && "opacity-45",
                   )}
                 >
                   <path

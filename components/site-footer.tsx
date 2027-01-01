@@ -89,7 +89,7 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
               <li className="pt-2">
                 {hospital.name}
                 <br />
-                {contact.address ?? hospital.city}
+                {contact.address ?? hospital.address}
               </li>
             </ul>
 
