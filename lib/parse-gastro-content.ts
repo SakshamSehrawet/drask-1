@@ -29,6 +29,11 @@ function splitPair(text: string): Bilingual {
   return { en: en.trim(), hi: (hi || en).trim() }
 }
 
+/** Shortens a full organ name for the diagram label when no explicit Label is given. */
+function shortLabel(name: string): string {
+  return name.replace(/\([^)]*\)/g, "").split("&")[0].replace(/\s+/g, " ").trim() || name
+}
+
 /**
  * Parses the editable master content file. The layout is intentionally simple:
  * `## Organ [id: ...]` sections hold `- Field (EN): value` lines and `### Conditions`
@@ -59,6 +64,7 @@ export function parseGastroContent(markdown: string): GastroContent {
         organ = {
           id: id as OrganId,
           name: { en: "", hi: "" },
+          label: { en: "", hi: "" },
           summary: { en: "", hi: "" },
           searchTerms: [],
           conditions: [],
@@ -100,13 +106,13 @@ export function parseGastroContent(markdown: string): GastroContent {
     const text = body.replace(/\*\s*$/, "").trim()
     if (!text) continue
 
-    const field = /^(Name|Title|Summary) \((EN|HI)\):\s*(.+)$/i.exec(text)
+    const field = /^(Name|Title|Summary|Label) \((EN|HI)\):\s*(.+)$/i.exec(text)
     if (field) {
       const value = field[3].trim()
       const lang = field[2].toLowerCase() as keyof Bilingual
       const key = field[1].toLowerCase()
 
-      if (organ && (key === "name" || key === "summary")) organ[key][lang] = value
+      if (organ && (key === "name" || key === "summary" || key === "label")) organ[key][lang] = value
       else if (other && (key === "title" || key === "summary")) other[key][lang] = value
       continue
     }
@@ -129,6 +135,8 @@ export function parseGastroContent(markdown: string): GastroContent {
     const entry = organs[id]
     if (!entry.name.en) entry.name.en = FALLBACK_ORGANS[id].name.en
     if (!entry.name.hi) entry.name.hi = entry.name.en
+    if (!entry.label.en) entry.label.en = shortLabel(entry.name.en)
+    if (!entry.label.hi) entry.label.hi = shortLabel(entry.name.hi)
   }
 
   for (const service of otherServices) {

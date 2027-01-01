@@ -5,21 +5,27 @@ import {
   useId,
   useMemo,
   useRef,
-  type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
 } from "react"
 
-import { ORGAN_ORDER, type OrganContent, type OrganId } from "@/data/gastro-services"
-import type { Locale } from "@/lib/translations"
+import { ORGAN_ORDER, type OrganId } from "@/data/gastro-services"
+import { cn } from "@/lib/utils"
 
 const ORGAN_ID_SET = new Set<string>(ORGAN_ORDER)
+
+/**
+ * The exported illustration carries wide empty margins (the figure spans x 98–482 of a
+ * 580-wide canvas). Cropping to the figure lets the organ labels sit right beside it
+ * without shrinking the anatomy.
+ */
+export const DIAGRAM_VIEW = { x: 88, y: 8, width: 404, height: 792 } as const
+
+const CROPPED_VIEW_BOX = `${DIAGRAM_VIEW.x} ${DIAGRAM_VIEW.y} ${DIAGRAM_VIEW.width} ${DIAGRAM_VIEW.height}`
 
 type GastroDiagramCanvasProps = {
   /** Trusted SVG markup read on the server from public/digestive-system-diagram.svg */
   svgMarkup?: string
-  organs: Record<OrganId, OrganContent>
-  locale: Locale
   selectedId: OrganId
   hoveredId: OrganId | null
   matchedIds: Set<OrganId>
@@ -28,6 +34,7 @@ type GastroDiagramCanvasProps = {
   showHernia: boolean
   /** Accessible name for the whole illustration. */
   label: string
+  className?: string
   onSelect: (id: OrganId) => void
   onHover: (id: OrganId | null) => void
 }
@@ -41,6 +48,7 @@ function scopeSvgIds(raw: string, prefix: string): string {
   return raw
     .replace(/<\?xml[\s\S]*?\?>/gi, "")
     .replace(/<!DOCTYPE[\s\S]*?>/gi, "")
+    .replace(/\bviewBox="[^"]*"/i, `viewBox="${CROPPED_VIEW_BOX}"`)
     .replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`)
     .replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`)
     .replace(/(\b(?:xlink:)?href)="#([^"]+)"/g, `$1="#${prefix}$2"`)
@@ -54,8 +62,6 @@ function organFromTarget(target: EventTarget | null): OrganId | null {
 
 export function GastroDiagramCanvas({
   svgMarkup,
-  organs,
-  locale,
   selectedId,
   hoveredId,
   matchedIds,
@@ -63,6 +69,7 @@ export function GastroDiagramCanvas({
   revealDeep,
   showHernia,
   label,
+  className,
   onSelect,
   onHover,
 }: GastroDiagramCanvasProps) {
@@ -75,40 +82,26 @@ export function GastroDiagramCanvas({
     [svgMarkup, hostId],
   )
 
-  // The exported SVG ships its own English labels and role="img", which would hide the
-  // organ buttons from assistive tech; re-label both here for the active language.
+  // The exported SVG ships English labels and role="button" organ groups. The organ labels
+  // beside the illustration are the real controls, so the drawing itself is one image to
+  // assistive tech; pointer taps on the organs keep working.
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
 
     const svg = host.querySelector("svg")
     if (svg) {
-      svg.setAttribute("role", "group")
+      svg.setAttribute("role", "img")
       svg.setAttribute("aria-label", label)
     }
 
-    const seen = new Set<string>()
     host.querySelectorAll<SVGElement>("[data-organ]").forEach((node) => {
-      const id = node.getAttribute("data-organ") as OrganId | null
-      if (!id || !ORGAN_ID_SET.has(id)) return
-
-      // A few organs are drawn in two parts (the duodenum sits with the small intestine);
-      // only the first part becomes the button.
-      if (seen.has(id)) {
-        node.removeAttribute("tabindex")
-        node.removeAttribute("role")
-        node.setAttribute("aria-hidden", "true")
-        return
-      }
-
-      seen.add(id)
-      node.setAttribute("role", "button")
-      node.setAttribute("tabindex", "0")
-      node.removeAttribute("aria-hidden")
-      node.setAttribute("aria-label", organs[id]?.name[locale] ?? id)
-      node.setAttribute("aria-pressed", String(selectedId === id))
+      node.removeAttribute("role")
+      node.removeAttribute("tabindex")
+      node.removeAttribute("aria-label")
+      node.setAttribute("aria-hidden", "true")
     })
-  }, [svgHtml, locale, selectedId, organs, label])
+  }, [svgHtml, label])
 
   // One scoped stylesheet drives every visual state, including overriding inline opacity
   // values that the exported SVG carries on its organ groups.
@@ -119,15 +112,10 @@ export function GastroDiagramCanvas({
     const glow = (alpha: number) => `color-mix(in srgb, ${teal} ${alpha}%, transparent)`
 
     const rules = [
-      `${scope} svg { display: block; width: 100%; height: auto; max-height: 32rem; margin-inline: auto; user-select: none; }`,
+      `${scope} svg { display: block; width: 100%; height: 100%; user-select: none; }`,
       `${scope} [data-organ] { cursor: pointer; outline: none; transition: opacity 200ms ease, filter 200ms ease; }`,
       `@media (prefers-reduced-motion: reduce) { ${scope} [data-organ] { transition: none; } }`,
-      `${scope} [data-organ]:focus-visible { filter: drop-shadow(0 0 3px ${teal}); }`,
     ]
-
-    if (!showHernia && activeId !== "hernia") {
-      rules.push(`${scope} [data-organ="hernia"] { opacity: 0 !important; pointer-events: none !important; }`)
-    }
 
     if (isFiltered) {
       ORGAN_ORDER.forEach((id) => {
@@ -145,6 +133,11 @@ export function GastroDiagramCanvas({
           rules.push(`${scope} [data-organ="${id}"] { opacity: 0.62 !important; }`)
         }
       })
+    }
+
+    // Hiding the hernia zones wins over the dimming above, wherever the selection is.
+    if (!showHernia && activeId !== "hernia") {
+      rules.push(`${scope} [data-organ="hernia"] { opacity: 0 !important; pointer-events: none !important; }`)
     }
 
     // Fade the structures that sit in front of the organ being inspected.
@@ -190,31 +183,17 @@ export function GastroDiagramCanvas({
     if (id) onSelect(id)
   }
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Enter" && event.key !== " ") return
-    const id = organFromTarget(event.target)
-    if (!id) return
-    event.preventDefault()
-    onSelect(id)
-  }
-
   return (
-    <div className="relative flex w-full items-center justify-center">
+    <div className={cn("relative h-full w-full", className)}>
       <style>{dynamicCss}</style>
 
       <div
         ref={hostRef}
         data-gi-host={hostId}
-        className="w-full max-w-[26rem] touch-manipulation"
+        className="h-full w-full touch-manipulation"
         onClick={handleClick}
-        onKeyDown={handleKeyDown}
         onPointerMove={handlePointerMove}
         onPointerLeave={() => onHover(null)}
-        onFocus={(event) => {
-          const id = organFromTarget(event.target)
-          if (id) onHover(id)
-        }}
-        onBlur={() => onHover(null)}
         {...(svgHtml ? { dangerouslySetInnerHTML: svgHtml } : {})}
       >
         {svgHtml ? null : (

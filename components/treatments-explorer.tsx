@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { CalendarCheck, Check, ChevronLeft, ChevronRight, Search, Star, X } from "lucide-react"
 
-import { GastroDiagramCanvas } from "@/components/gastro-diagram-canvas"
+import { OrganDiagram } from "@/components/organ-diagram"
 import { useLocale } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
@@ -248,6 +248,7 @@ export function TreatmentsExplorer({
   const select = (id: OrganId) => {
     setSelectedId(id)
     setHoveredId(null)
+    if (id === "hernia") setShowHernia(true)
     // Choosing an organ that the current filter hides means the visitor wants to see it.
     if (isFiltered && !matchedSet.has(id)) {
       setQuery("")
@@ -295,16 +296,15 @@ export function TreatmentsExplorer({
         </div>
       </div>
 
-      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-        <div className="rounded-lg border border-border bg-surface p-4 md:p-5 lg:sticky lg:top-24">
-          <p className="text-sm text-muted-foreground">
-            {hoveredId ? organs[hoveredId]?.name[locale] : labels.diagramHint}
-          </p>
+      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+        <div className="rounded-lg border border-border bg-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24">
+          <p className="text-pretty px-1 text-sm text-muted-foreground">{labels.diagramHint}</p>
 
           <div className="mt-2">
-            <GastroDiagramCanvas
+            <OrganDiagram
               svgMarkup={svgMarkup}
               organs={organs}
+              organOrder={organOrder}
               locale={locale}
               selectedId={selectedId}
               hoveredId={hoveredId}
@@ -312,13 +312,14 @@ export function TreatmentsExplorer({
               isFiltered={isFiltered}
               revealDeep={revealDeep}
               showHernia={showHernia}
-              label={labels.diagramLabel}
+              labels={labels}
+              controlsId={controlsId}
               onSelect={select}
               onHover={setHoveredId}
             />
           </div>
 
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/70 pt-3">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/70 px-1 pt-3">
             <div className="flex flex-wrap gap-2">
               <TogglePill
                 pressed={revealDeep}
@@ -339,60 +340,8 @@ export function TreatmentsExplorer({
         </div>
 
         <div>
-          <div
-            role="group"
-            aria-label={labels.listLabel}
-            className="flex flex-wrap gap-2"
-          >
-            {organOrder.map((id) => {
-              const entry = organs[id]
-              if (!entry) return null
-              const isSelected = selectedId === id
-              const isMatched = !isFiltered || matchedSet.has(id)
-
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  aria-controls={controlsId}
-                  onClick={() => select(id)}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === "mouse") setHoveredId(id)
-                  }}
-                  onPointerLeave={() =>
-                    setHoveredId((current) => (current === id ? null : current))
-                  }
-                  onFocus={() => setHoveredId(id)}
-                  onBlur={() => setHoveredId((current) => (current === id ? null : current))}
-                  className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors",
-                    isSelected
-                      ? "border-teal bg-teal text-background"
-                      : "border-border bg-background text-foreground hover:border-teal/50 hover:bg-surface",
-                    !isMatched && !isSelected && "opacity-50",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn("size-2.5 shrink-0 rounded-full", isSelected && "bg-background")}
-                    style={isSelected ? undefined : { backgroundColor: ORGAN_ACCENTS[id] }}
-                  />
-                  {entry.name[locale]}
-                  {organHasCancer(entry) ? (
-                    <Star
-                      aria-hidden="true"
-                      className={cn("size-3 shrink-0", isSelected ? "text-accent-soft" : "text-accent")}
-                      fill="currentColor"
-                    />
-                  ) : null}
-                </button>
-              )
-            })}
-          </div>
-
           {isFiltered && matchedOrgans.length === 0 ? (
-            <div className="mt-5 rounded-lg border border-border bg-surface p-6">
+            <div className="rounded-lg border border-border bg-surface p-6">
               <p className="font-serif text-xl text-foreground">{labels.noOrganMatchTitle}</p>
               <p className="mt-2 text-pretty text-base text-muted-foreground">
                 {labels.noOrganMatchBody}
@@ -410,7 +359,7 @@ export function TreatmentsExplorer({
             <div
               id={DETAIL_ID}
               aria-live="polite"
-              className="mt-5 hidden rounded-lg border border-border bg-surface p-5 md:p-6 lg:block"
+              className="hidden rounded-lg border border-border bg-surface p-5 md:p-6 lg:block"
             >
               <OrganDetail
                 organ={organ}

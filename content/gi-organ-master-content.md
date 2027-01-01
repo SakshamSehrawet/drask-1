@@ -2,10 +2,13 @@
 
 > Edit any text below. Add `*` at the end of a line to mark it as GI Cancer / Onco-Surgery.
 > Keep the `[id: ...]` tags unchanged so each section stays linked to the diagram.
+> `Label (EN)` / `Label (HI)` are the short names that sit beside the diagram; keep them to one or two words so they fit the label column.
 
 ## Liver [id: liver]
 - **Name (EN):** Liver
 - **Name (HI):** लिवर (यकृत)
+- **Label (EN):** Liver
+- **Label (HI):** लिवर
 - **Summary (EN):** Precision surgery for liver tumours and complex or parasitic cysts.
 - **Summary (HI):** लिवर के ट्यूमर और हाइडैटिड या अन्य सिस्ट (गांठों) का सटीक ऑपरेशन।
 - **Search / SEO:** hepatic, hepatectomy, jaundice, piliya, cyst, gaanth, tumor, tumour, liver cancer
@@ -21,6 +24,8 @@
 ## Gallbladder & Bile Duct [id: gallbladder]
 - **Name (EN):** Gallbladder & Bile Duct
 - **Name (HI):** पित्ताशय और पित्त नली
+- **Label (EN):** Gallbladder
+- **Label (HI):** पित्ताशय
 - **Summary (EN):** Routine keyhole stone removal to complex bile duct and cancer surgery.
 - **Summary (HI):** पित्त की पथरी की दूरबीन सर्जरी से लेकर पित्त नली और कैंसर के जटिल ऑपरेशन।
 - **Search / SEO:** pitt, pitta, pathri, stone, stones, cbd, jaundice, piliya, biliary, gallbladder cancer
@@ -39,6 +44,8 @@
 ## Stomach [id: stomach]
 - **Name (EN):** Stomach
 - **Name (HI):** पेट (आमाशय)
+- **Label (EN):** Stomach
+- **Label (HI):** पेट
 - **Summary (EN):** Surgical care for stomach cancers, rare wall tumours, and emergency ulcers.
 - **Summary (HI):** पेट के कैंसर, GIST ट्यूमर और फटे हुए अल्सर की विशेषज्ञ सर्जरी।
 - **Search / SEO:** pet, gastric, ulcer, gist, pain, dard, cancer, stomach cancer
@@ -55,6 +62,8 @@
 ## Food Pipe [id: esophagus]
 - **Name (EN):** Food Pipe
 - **Name (HI):** आहार नली (फूड पाइप)
+- **Label (EN):** Food pipe
+- **Label (HI):** आहार नली
 - **Summary (EN):** Care for swallowing disorders, severe reflux, and food pipe tumours.
 - **Summary (HI):** निगलने में परेशानी, गंभीर एसिड रिफ्लक्स और आहार नली के कैंसर का उपचार।
 - **Search / SEO:** esophagus, oesophagus, acidity, heartburn, gerd, swallow, jalan, nigalne, reflux
@@ -73,6 +82,8 @@
 ## Pancreas [id: pancreas]
 - **Name (EN):** Pancreas
 - **Name (HI):** अग्न्याशय (पैंक्रियास)
+- **Label (EN):** Pancreas
+- **Label (HI):** अग्न्याशय
 - **Summary (EN):** Specialized procedures for pancreatic cancers, cysts, and chronic pain.
 - **Summary (HI):** पैंक्रियास के कैंसर, सिस्ट और पुराने पैंक्रियाटाइटिस के दर्द की विशेष सर्जरी।
 - **Search / SEO:** pancreatitis, whipple, frey, jaundice, piliya, cyst, back pain, pancreatic cancer
@@ -90,6 +101,8 @@
 ## Small Intestine & Appendix [id: small-intestine]
 - **Name (EN):** Small Intestine & Appendix
 - **Name (HI):** छोटी आंत और अपेंडिक्स
+- **Label (EN):** Small intestine
+- **Label (HI):** छोटी आंत
 - **Summary (EN):** Timely surgical treatment for blockage, perforation, and appendicitis.
 - **Summary (HI):** आंत में रुकावट, छेद (परफोरेशन), ट्यूमर और अपेंडिक्स का त्वरित उपचार।
 - **Search / SEO:** aant, appendix, blockage, rukaavat, bowel, ileum, jejunum, duodenum, appendicitis
@@ -107,6 +120,8 @@
 ## Colon & Rectum [id: colon]
 - **Name (EN):** Colon & Rectum
 - **Name (HI):** बड़ी आंत और मलाशय
+- **Label (EN):** Colon & rectum
+- **Label (HI):** बड़ी आंत
 - **Summary (EN):** Cancer-focused resection and restorative surgery for bowel disorders.
 - **Summary (HI):** बड़ी आंत व मलाशय के कैंसर, कोलाइटिस और रेक्टल प्रोलैप्स की सर्जरी।
 - **Search / SEO:** colorectal, rectum, badi aant, bleeding, khoon, colitis, prolapse, colon cancer
@@ -124,6 +139,8 @@
 ## Hernia (Abdominal Wall) [id: hernia]
 - **Name (EN):** Hernia (Abdominal Wall)
 - **Name (HI):** हर्निया (पेट की दीवार)
+- **Label (EN):** Hernia
+- **Label (HI):** हर्निया
 - **Summary (EN):** Keyhole mesh repairs and reconstruction for simple or recurrent hernias.
 - **Summary (HI):** जांघ, नाभि या पुराने ऑपरेशन के हर्निया की दूरबीन व मेश रिपेयर सर्जरी।
 - **Search / SEO:** nabhi, groin, inguinal, jaali, mesh, swelling, sujan, laparoscopic, incisional, umbilical

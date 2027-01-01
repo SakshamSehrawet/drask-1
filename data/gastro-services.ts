@@ -34,6 +34,8 @@ export type TreatmentItem = {
 export type OrganContent = {
   id: OrganId
   name: Bilingual
+  /** Short name shown beside the diagram, so the label column stays even in both languages. */
+  label: Bilingual
   summary: Bilingual
   searchTerms: string[]
   conditions: TreatmentItem[]
@@ -81,6 +83,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   liver: {
     id: "liver",
     name: { en: "Liver", hi: "लिवर (यकृत)" },
+    label: { en: "Liver", hi: "लिवर" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -89,6 +92,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   gallbladder: {
     id: "gallbladder",
     name: { en: "Gallbladder and bile duct", hi: "पित्ताशय और पित्त नली" },
+    label: { en: "Gallbladder", hi: "पित्ताशय" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -97,6 +101,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   stomach: {
     id: "stomach",
     name: { en: "Stomach", hi: "पेट (आमाशय)" },
+    label: { en: "Stomach", hi: "पेट" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -105,6 +110,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   esophagus: {
     id: "esophagus",
     name: { en: "Food pipe", hi: "आहार नली (फूड पाइप)" },
+    label: { en: "Food pipe", hi: "आहार नली" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -113,6 +119,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   pancreas: {
     id: "pancreas",
     name: { en: "Pancreas", hi: "अग्न्याशय (पैंक्रियास)" },
+    label: { en: "Pancreas", hi: "अग्न्याशय" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -121,6 +128,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   "small-intestine": {
     id: "small-intestine",
     name: { en: "Small intestine and appendix", hi: "छोटी आंत और अपेंडिक्स" },
+    label: { en: "Small intestine", hi: "छोटी आंत" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -129,6 +137,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   colon: {
     id: "colon",
     name: { en: "Colon and rectum", hi: "बड़ी आंत और मलाशय" },
+    label: { en: "Colon & rectum", hi: "बड़ी आंत" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
@@ -137,6 +146,7 @@ export const FALLBACK_ORGANS: Record<OrganId, OrganContent> = {
   hernia: {
     id: "hernia",
     name: { en: "Hernia (abdominal wall)", hi: "हर्निया (पेट की दीवार)" },
+    label: { en: "Hernia", hi: "हर्निया" },
     summary: { en: "", hi: "" },
     searchTerms: [],
     conditions: [],
