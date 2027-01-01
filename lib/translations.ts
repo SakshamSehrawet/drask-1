@@ -136,6 +136,8 @@ export const en = {
     intro:
       "Send a message for a patient enquiry or a hospital referral. For urgent problems, please call.",
     detailsHeading: "Clinic contact",
+    hospitalLabel: "Hospital",
+    hospitalPhone: "Hospital reception",
     tabsLabel: "Enquiry type",
     tabs: {
       patients: "Patients",
@@ -331,6 +333,8 @@ export const hi: Dictionary = {
     intro:
       "मरीज़ की पूछताछ या अस्पताल रेफ़रल के लिए संदेश भेजें। आपात स्थिति में कृपया कॉल करें।",
     detailsHeading: "क्लिनिक संपर्क",
+    hospitalLabel: "अस्पताल",
+    hospitalPhone: "अस्पताल रिसेप्शन",
     tabsLabel: "पूछताछ का प्रकार",
     tabs: {
       patients: "मरीज़",

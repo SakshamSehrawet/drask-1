@@ -36,7 +36,7 @@ export function AppointmentsSection({
                 {t.appointments.addressLabel}
               </p>
               <address className="mt-0.5 text-lg not-italic text-foreground">
-                {contact.address ?? hospital.address}
+                {hospital.address}
               </address>
               {contact.phone ? (
                 <p className="mt-1.5">
@@ -45,6 +45,28 @@ export function AppointmentsSection({
                     className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
                   >
                     {contact.phone.display}
+                  </a>
+                </p>
+              ) : null}
+              <p className="mt-3 text-base text-muted-foreground">{t.contact.hospitalPhone}</p>
+              <div className="mt-0.5 flex flex-wrap gap-x-4">
+                {hospital.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </div>
+              {hospital.email ? (
+                <p className="mt-0.5">
+                  <a
+                    href={`mailto:${hospital.email}`}
+                    className="break-all rounded-full text-base font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {hospital.email}
                   </a>
                 </p>
               ) : null}

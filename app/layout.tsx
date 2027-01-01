@@ -94,9 +94,10 @@ function buildStructuredData() {
       "@type": "MedicalClinic",
       name: hospital.name,
       address: postalAddress,
-      ...(contact.phone
-        ? { telephone: contact.phone.href.replace("tel:", "") }
+      ...(hospital.phones[0]
+        ? { telephone: hospital.phones[0].href.replace("tel:", "") }
         : {}),
+      ...(hospital.email ? { email: hospital.email } : {}),
     },
     alumniOf: education.map((item) => ({
       "@type": "EducationalOrganization",

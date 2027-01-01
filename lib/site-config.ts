@@ -1,3 +1,5 @@
+import { hospital } from "@/lib/content"
+
 export type PhoneLink = { display: string; href: string }
 
 export type SocialLinks = {
@@ -76,8 +78,7 @@ function toSocialUrl(value: string, platform: "instagram.com" | "facebook.com"):
 }
 
 const DEFAULT_PHONE = "+91 98875 10709"
-const DEFAULT_ADDRESS =
-  "Dayanand Colony, New Model Town Extension, New Model Town, Hisar, Haryana 125001"
+const DEFAULT_ADDRESS = hospital.address
 
 const phoneRaw = cleanEnvValue(raw("PHONE")) || DEFAULT_PHONE
 const whatsappRaw = cleanEnvValue(raw("WHATSAPP"))

@@ -87,13 +87,29 @@ export function ContactSection({
                 </div>
               ) : null}
               <div>
-                <dt className="text-base text-muted-foreground">{t.appointments.addressLabel}</dt>
-                <dd className="mt-0.5">
-                  <address className="text-base not-italic text-foreground">
-                    {hospital.name}
-                    <br />
-                    {contact.address ?? hospital.address}
-                  </address>
+                <dt className="text-base text-muted-foreground">{t.contact.hospitalLabel}</dt>
+                <dd className="mt-1 flex flex-col gap-1 text-base text-foreground">
+                  <p className="font-semibold">{hospital.name}</p>
+                  <address className="not-italic">{hospital.address}</address>
+                  <div className="mt-1 flex flex-col">
+                    {hospital.phones.map((phone) => (
+                      <a
+                        key={phone.href}
+                        href={phone.href}
+                        className="inline-flex min-h-11 w-fit items-center rounded-full font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
+                  {hospital.email ? (
+                    <a
+                      href={`mailto:${hospital.email}`}
+                      className="w-fit break-all rounded-full font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {hospital.email}
+                    </a>
+                  ) : null}
                 </dd>
               </div>
             </dl>

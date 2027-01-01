@@ -93,8 +93,29 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
               <li className="pt-2">
                 {hospital.name}
                 <br />
-                {contact.address ?? hospital.address}
+                {hospital.address}
               </li>
+              <li className="flex flex-wrap gap-x-3">
+                {hospital.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="inline-flex min-h-11 items-center rounded-md underline-offset-4 hover:text-panel-foreground hover:underline"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </li>
+              {hospital.email ? (
+                <li>
+                  <a
+                    href={`mailto:${hospital.email}`}
+                    className="inline-flex min-h-11 items-center break-all rounded-md underline-offset-4 hover:text-panel-foreground hover:underline"
+                  >
+                    {hospital.email}
+                  </a>
+                </li>
+              ) : null}
             </ul>
 
             <h2 className="mt-6 text-lg font-semibold text-panel-foreground">

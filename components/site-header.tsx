@@ -33,33 +33,33 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 md:min-h-20 md:px-8">
-        <div className="flex min-w-0 flex-col justify-center md:py-1.5">
-          <a
-            href="#top"
-            className="inline-flex min-h-11 w-fit items-center rounded-full text-base font-bold tracking-tight md:text-lg"
-          >
-            <span className="text-gradient-accent min-[400px]:hidden">{t.hero.shortName}</span>
-            <span className="text-gradient-accent hidden min-[400px]:inline">{t.hero.name}</span>
-          </a>
-          <span className="hidden text-sm leading-tight text-muted-foreground md:block md:whitespace-nowrap">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center gap-3 px-5 md:min-h-20 md:px-8">
+        <a
+          href="#top"
+          className="flex min-w-0 flex-col justify-center rounded-md py-1.5"
+        >
+          <span className="text-[15px] font-bold tracking-tight min-[440px]:text-base md:text-lg">
+            <span className="text-gradient-accent min-[440px]:hidden">{t.hero.shortName}</span>
+            <span className="text-gradient-accent hidden min-[440px]:inline">{t.hero.name}</span>
+          </span>
+          <span className="hidden text-xs leading-tight text-muted-foreground md:block md:whitespace-nowrap">
             {t.header.subtitle}
           </span>
-        </div>
+        </a>
 
-        <nav aria-label={t.nav.primary} className="hidden shrink-0 items-center xl:flex">
+        <nav aria-label={t.nav.primary} className="ml-auto hidden shrink-0 items-center xl:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 md:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-2">
           {/* Fixed-width actions keep the language toggle in the same spot in both languages. */}
           <div className="hidden items-center gap-2 md:flex">
             {contact.phone ? (
@@ -67,7 +67,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                 <a href={contact.phone.href}>
                   <Phone aria-hidden="true" />
                   {t.actions.callNow}
-                  <span className="hidden 2xl:inline">· {contact.phone.display}</span>
+                  <span className="sr-only"> · {contact.phone.display}</span>
                 </a>
               </Button>
             ) : null}
