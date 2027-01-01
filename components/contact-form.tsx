@@ -167,9 +167,9 @@ export function ContactForm() {
             ref={statusRef}
             tabIndex={-1}
             role="status"
-            className="flex items-start gap-3 rounded-lg border border-teal/50 bg-background p-4"
+            className="flex items-start gap-3 rounded-lg border border-primary/50 bg-background p-4"
           >
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal" />
+            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             <div>
               <p className="font-semibold text-foreground">{t.contact.form.successTitle}</p>
               <p className="mt-1 text-base text-muted-foreground">
@@ -370,20 +370,24 @@ export function ContactForm() {
   }
 
   return (
-    <Tabs value={tab} onValueChange={changeTab} className="gap-4 md:gap-6">
+    <Tabs
+      value={tab}
+      onValueChange={changeTab}
+      className="gap-4 rounded-lg border border-border bg-card p-5 text-card-foreground shadow-2xs md:gap-6 md:p-6"
+    >
       <TabsList
         aria-label={t.contact.tabsLabel}
-        className="h-auto w-full justify-start gap-1 rounded-lg border border-border bg-background p-1"
+        className="h-auto w-full justify-start gap-1 rounded-full border border-border bg-background p-1"
       >
         <TabsTrigger
           value="patient"
-          className="min-h-11 flex-1 px-4 text-base font-semibold data-[state=active]:bg-teal data-[state=active]:text-background data-[state=active]:shadow-none"
+          className="min-h-11 flex-1 rounded-full px-4 text-base font-semibold text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
         >
           {t.contact.tabs.patients}
         </TabsTrigger>
         <TabsTrigger
           value="hospital"
-          className="min-h-11 flex-1 px-4 text-base font-semibold data-[state=active]:bg-teal data-[state=active]:text-background data-[state=active]:shadow-none"
+          className="min-h-11 flex-1 rounded-full px-4 text-base font-semibold text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
         >
           {t.contact.tabs.hospitals}
         </TabsTrigger>

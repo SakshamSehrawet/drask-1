@@ -119,7 +119,7 @@ export function OrganDiagram({
                   <path
                     d={d}
                     fill="none"
-                    stroke="var(--color-background)"
+                    stroke="var(--color-plate)"
                     strokeOpacity={0.9}
                     strokeWidth={3.4}
                     strokeLinecap="round"
@@ -128,7 +128,7 @@ export function OrganDiagram({
                   <path
                     d={d}
                     fill="none"
-                    stroke="var(--color-teal)"
+                    stroke="var(--color-panel)"
                     strokeOpacity={isActive ? 1 : 0.5}
                     strokeWidth={isActive ? 1.8 : 1.1}
                     strokeLinecap="round"
@@ -138,9 +138,9 @@ export function OrganDiagram({
                     cx={x2}
                     cy={y2}
                     r={isActive ? 5.5 : 4}
-                    fill="var(--color-teal)"
+                    fill="var(--color-panel)"
                     fillOpacity={isActive ? 1 : 0.6}
-                    stroke="var(--color-background)"
+                    stroke="var(--color-plate)"
                     strokeWidth={1.6}
                   />
                 </g>
@@ -175,7 +175,7 @@ export function OrganDiagram({
                   )}
                   style={{
                     backgroundColor: accent,
-                    boxShadow: isSelected ? "0 0 0 3px color-mix(in srgb, var(--color-teal) 22%, transparent)" : undefined,
+                    boxShadow: isSelected ? "0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent)" : undefined,
                   }}
                 />
               )
@@ -198,10 +198,10 @@ export function OrganDiagram({
                     "pointer-events-auto absolute flex min-h-11 w-[var(--rail)] -translate-y-1/2 cursor-pointer select-none items-center gap-1.5 py-1 text-xs leading-[1.2] font-semibold underline-offset-4 transition-[color,opacity] duration-150 md:text-[13px]",
                     isLeft ? "right-full justify-end text-right" : "left-full justify-start text-left",
                     isSelected
-                      ? "text-teal underline decoration-2"
+                      ? "text-primary underline decoration-2"
                       : isHovered
-                        ? "text-teal underline decoration-1"
-                        : "text-foreground/85 underline decoration-transparent hover:text-teal hover:decoration-teal/50",
+                        ? "text-primary underline decoration-1"
+                        : "text-foreground/85 underline decoration-transparent hover:text-primary hover:decoration-primary/50",
                     !isMatched && !isActive && "opacity-40",
                   )}
                 >

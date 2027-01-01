@@ -20,6 +20,12 @@ export const en = {
     menuTitle: "Menu",
     language: "Language",
   },
+  theme: {
+    label: "Color theme",
+    light: "Light",
+    dark: "Dark",
+    system: "System",
+  },
   header: {
     subtitle: "GI and cancer surgery · Hisar",
   },
@@ -208,6 +214,12 @@ export const hi: Dictionary = {
     closeMenu: "मेन्यू बंद करें",
     menuTitle: "मेन्यू",
     language: "भाषा",
+  },
+  theme: {
+    label: "रंग थीम",
+    light: "लाइट",
+    dark: "डार्क",
+    system: "सिस्टम",
   },
   header: {
     subtitle: "जीआई और कैंसर सर्जरी · हिसार",

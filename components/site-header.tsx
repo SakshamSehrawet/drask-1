@@ -5,6 +5,7 @@ import { Menu, MessageCircle, Phone } from "lucide-react"
 
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLocale } from "@/components/locale-provider"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -31,48 +32,49 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 md:min-h-20 md:gap-3 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 md:min-h-20 md:px-8">
         <div className="flex min-w-0 flex-col justify-center md:py-1.5">
           <a
             href="#top"
-            className="inline-flex min-h-11 w-fit items-center rounded-md font-serif text-sm font-semibold leading-snug text-foreground md:text-base lg:text-lg xl:whitespace-nowrap"
+            className="inline-flex min-h-11 w-fit items-center rounded-full text-base font-bold tracking-tight md:text-lg"
           >
-            <span className="min-[400px]:hidden">{t.hero.shortName}</span>
-            <span className="hidden min-[400px]:inline">{t.hero.name}</span>
+            <span className="text-gradient-accent min-[400px]:hidden">{t.hero.shortName}</span>
+            <span className="text-gradient-accent hidden min-[400px]:inline">{t.hero.name}</span>
           </a>
           <span className="hidden text-sm leading-tight text-muted-foreground md:block md:whitespace-nowrap">
             {t.header.subtitle}
           </span>
         </div>
 
-        <nav aria-label={t.nav.primary} className="hidden shrink-0 items-center gap-0.5 xl:flex">
+        <nav aria-label={t.nav.primary} className="hidden shrink-0 items-center xl:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface hover:text-teal"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 md:gap-2">
           {/* Fixed-width actions keep the language toggle in the same spot in both languages. */}
           <div className="hidden items-center gap-2 md:flex">
             {contact.phone ? (
-              <Button asChild variant="accent" size="sm" className="h-11 min-w-[7.25rem] whitespace-nowrap">
+              <Button asChild variant="accent" size="sm" className="h-11 whitespace-nowrap">
                 <a href={contact.phone.href}>
                   <Phone aria-hidden="true" />
                   {t.actions.callNow}
-                  <span>· {contact.phone.display}</span>
+                  <span className="hidden 2xl:inline">· {contact.phone.display}</span>
                 </a>
               </Button>
             ) : null}
           </div>
 
           <LanguageToggle />
+          <ThemeToggle />
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
@@ -91,7 +93,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
               className="w-[88%] max-w-sm gap-0 p-0"
             >
               <div className="flex h-16 items-center border-b border-border px-6 pr-14">
-                <SheetTitle className="font-serif text-xl">{t.nav.menuTitle}</SheetTitle>
+                <SheetTitle className="text-xl">{t.nav.menuTitle}</SheetTitle>
                 <SheetDescription className="sr-only">{t.header.subtitle}</SheetDescription>
               </div>
 
@@ -101,7 +103,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                     <SheetClose asChild key={link.href}>
                       <a
                         href={link.href}
-                        className="inline-flex min-h-11 items-center rounded-md border-b border-border py-3.5 font-serif text-xl text-foreground transition-colors hover:text-teal"
+                        className="inline-flex min-h-11 items-center rounded-md border-b border-border py-3.5 text-xl font-bold tracking-tight text-foreground transition-colors hover:text-primary"
                       >
                         {link.label}
                       </a>

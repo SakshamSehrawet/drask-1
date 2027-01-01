@@ -20,14 +20,18 @@ export async function TreatmentsSection({ t }: { t: Dictionary }) {
   const [svgMarkup, content] = await Promise.all([loadDiagramMarkup(), loadGastroContent()])
 
   return (
-    <section id="treatments" className="scroll-mt-24 bg-background">
+    <section id="treatments" className="scroll-mt-24 border-b border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <h2 className="font-serif text-3xl text-foreground md:text-4xl">{t.treatments.heading}</h2>
-        <p className="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">
-          {t.treatments.intro}
-        </p>
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-balance text-3xl font-bold tracking-[-0.04em] text-foreground md:text-4xl">
+            {t.treatments.heading}
+          </h2>
+          <p className="mt-3 text-pretty text-lg text-muted-foreground">
+            {t.treatments.intro}
+          </p>
+        </div>
 
-        <div className="mt-10">
+        <div className="mt-10 md:mt-12">
           <TreatmentsExplorer content={content} svgMarkup={svgMarkup} />
         </div>
       </div>

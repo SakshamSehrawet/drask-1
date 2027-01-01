@@ -17,7 +17,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       role="group"
       aria-label={t.nav.language}
       className={cn(
-        "inline-flex items-center rounded-lg border border-border bg-background p-0.5",
+        "inline-flex items-center rounded-full border border-border bg-background p-0.5",
         className,
       )}
     >
@@ -32,9 +32,9 @@ export function LanguageToggle({ className }: { className?: string }) {
             aria-pressed={active}
             onClick={() => setLocale(option.value)}
             className={cn(
-              "inline-flex size-11 items-center justify-center rounded-md text-sm font-semibold transition-colors",
+              "inline-flex size-11 items-center justify-center rounded-full text-sm font-semibold transition-colors",
               active
-                ? "bg-teal text-background"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-surface hover:text-foreground",
             )}
           >

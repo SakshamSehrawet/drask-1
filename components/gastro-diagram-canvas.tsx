@@ -104,7 +104,7 @@ export function GastroDiagramCanvas({
   const dynamicCss = useMemo(() => {
     const scope = `[data-gi-host="${hostId}"]`
     const activeId = hoveredId ?? selectedId
-    const teal = "var(--color-teal)"
+    const teal = "var(--color-primary)"
     const glow = (alpha: number) => `color-mix(in srgb, ${teal} ${alpha}%, transparent)`
 
     const rules = [
@@ -149,7 +149,7 @@ export function GastroDiagramCanvas({
     }
 
     rules.push(
-      `${scope} [data-organ="${selectedId}"] { opacity: 1 !important; filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.95)) drop-shadow(0 4px 10px ${glow(48)}) !important; }`,
+      `${scope} [data-organ="${selectedId}"] { opacity: 1 !important; filter: drop-shadow(0 0 2px var(--color-plate)) drop-shadow(0 4px 10px ${glow(48)}) !important; }`,
     )
 
     return rules.join("\n")

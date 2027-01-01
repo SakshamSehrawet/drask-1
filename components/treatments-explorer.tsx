@@ -91,7 +91,7 @@ function OrganDetail({
           className="size-3 rounded-full"
           style={{ backgroundColor: ORGAN_ACCENTS[organ.id] }}
         />
-        <h3 className="font-serif text-2xl text-foreground">{organ.name[locale]}</h3>
+        <h3 className="text-2xl font-bold tracking-tight text-foreground">{organ.name[locale]}</h3>
         {organHasCancer(organ) ? <CancerBadge label={labels.cancerTag} /> : null}
       </div>
 
@@ -99,7 +99,7 @@ function OrganDetail({
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
-          <h4 className="text-sm font-semibold tracking-wide text-teal uppercase">
+          <h4 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {labels.conditionsHeading}
           </h4>
           <ul className="mt-3 flex flex-col gap-2">
@@ -110,7 +110,7 @@ function OrganDetail({
               >
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-teal/45"
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-primary/45"
                 />
                 <span>{item.label[locale]}</span>
                 {item.isCancer ? <CancerStar label={labels.cancerTag} /> : null}
@@ -120,7 +120,7 @@ function OrganDetail({
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold tracking-wide text-teal uppercase">
+          <h4 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {labels.proceduresHeading}
           </h4>
           <ul className="mt-3 flex flex-col gap-2">
@@ -129,7 +129,7 @@ function OrganDetail({
                 key={item.label.en}
                 className="flex items-start gap-2 text-base leading-snug text-foreground"
               >
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-teal" />
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
                 <span>{item.label[locale]}</span>
                 {item.isCancer ? <CancerStar label={labels.cancerTag} /> : null}
               </li>
@@ -183,7 +183,7 @@ function StepButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-teal"
+      className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-primary"
     >
       <Icon aria-hidden="true" className="size-5" />
     </button>
@@ -273,7 +273,7 @@ export function TreatmentsExplorer({
             onChange={(event) => setQuery(event.target.value)}
             placeholder={labels.searchPlaceholder}
             aria-label={labels.searchLabel}
-            className="h-11 w-full rounded-lg border border-border bg-background pr-4 pl-10 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-teal"
+            className="h-11 w-full rounded-full border border-border bg-background pr-4 pl-10 text-base text-foreground transition-colors placeholder:text-muted-foreground focus-visible:border-primary"
           />
         </div>
 
@@ -293,7 +293,7 @@ export function TreatmentsExplorer({
       </div>
 
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-        <div className="rounded-lg border border-border bg-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24">
+        <div className="card-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24">
           <p className="text-pretty px-1 text-sm text-muted-foreground">{labels.diagramHint}</p>
 
           <div className="mt-2">
@@ -321,15 +321,15 @@ export function TreatmentsExplorer({
 
         <div>
           {isFiltered && matchedOrgans.length === 0 ? (
-            <div className="rounded-lg border border-border bg-surface p-6">
-              <p className="font-serif text-xl text-foreground">{labels.noOrganMatchTitle}</p>
+            <div className="card-surface p-6">
+              <p className="text-xl font-bold tracking-tight text-foreground">{labels.noOrganMatchTitle}</p>
               <p className="mt-2 text-pretty text-base text-muted-foreground">
                 {labels.noOrganMatchBody}
               </p>
               {matchedServices.length > 0 ? (
                 <a
                   href={`#${OTHER_ID}`}
-                  className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-teal underline-offset-4 hover:underline"
+                  className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-primary underline-offset-4 hover:underline"
                 >
                   {labels.jumpToProcedures}
                 </a>
@@ -339,7 +339,7 @@ export function TreatmentsExplorer({
             <div
               id={DETAIL_ID}
               aria-live="polite"
-              className="hidden rounded-lg border border-border bg-surface p-5 md:p-6 lg:block"
+              className="card-surface hidden p-5 md:p-6 lg:block"
             >
               <OrganDetail
                 organ={organ}
@@ -360,18 +360,29 @@ export function TreatmentsExplorer({
           aria-labelledby={`${OTHER_ID}-heading`}
           className="mt-14 scroll-mt-24 border-t border-border pt-10"
         >
-          <h3 id={`${OTHER_ID}-heading`} className="font-serif text-2xl text-foreground">
-            {labels.otherHeading}
-          </h3>
-          <p className="mt-2 max-w-2xl text-pretty text-base text-muted-foreground">
-            {labels.otherSubheading}
-          </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h3
+              id={`${OTHER_ID}-heading`}
+              className="text-balance text-2xl font-bold tracking-[-0.03em] text-foreground"
+            >
+              {labels.otherHeading}
+            </h3>
+            <p className="mt-2 text-pretty text-base text-muted-foreground">
+              {labels.otherSubheading}
+            </p>
+          </div>
 
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {matchedServices.map((service) => (
-              <li key={service.id} className="rounded-lg border border-border bg-surface p-5">
+              <li
+                key={service.id}
+                className={cn(
+                  "rounded-lg border border-border border-l-4 bg-card p-5 text-card-foreground shadow-2xs transition-shadow hover:shadow-md",
+                  service.isCancer ? "border-l-accent" : "border-l-primary",
+                )}
+              >
                 <div className="flex items-start justify-between gap-3">
-                  <h4 className="font-serif text-xl leading-snug text-foreground">
+                  <h4 className="text-xl leading-snug font-bold tracking-tight text-foreground">
                     {service.title[locale]}
                   </h4>
                   {service.isCancer ? <CancerBadge label={labels.cancerTag} /> : null}
@@ -389,7 +400,7 @@ export function TreatmentsExplorer({
         <DrawerContent
           id={SHEET_ID}
           aria-describedby={undefined}
-          className="max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]"
+          className="max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-border bg-background px-5 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]"
         >
           <div className="flex justify-end">
             <DrawerTitle className="sr-only">{organ.name[locale]}</DrawerTitle>
@@ -397,7 +408,7 @@ export function TreatmentsExplorer({
               <button
                 type="button"
                 aria-label={labels.closeSheet}
-                className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
               >
                 <X aria-hidden="true" className="size-5" />
               </button>
@@ -434,10 +445,10 @@ function FilterPill({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-4 text-sm font-semibold transition-colors",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
         pressed
-          ? "border-teal bg-teal text-background"
-          : "border-border bg-background text-foreground hover:bg-surface",
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-background text-foreground hover:border-primary hover:text-primary",
       )}
     >
       {children}

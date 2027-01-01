@@ -20,7 +20,7 @@ export function MobileActionBar({ contact }: { contact: PublicContact }) {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <div className="flex items-stretch gap-2 px-3 py-2">
         {contact.phone ? (

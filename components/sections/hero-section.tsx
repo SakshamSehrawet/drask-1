@@ -7,28 +7,29 @@ import type { Dictionary } from "@/lib/translations"
 
 export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicContact }) {
   return (
-    <section id="top" className="on-teal bg-teal text-background">
-      <div className="mx-auto max-w-6xl px-5 pb-10 pt-6 md:px-8 md:pb-20 md:pt-20">
-        <div className="grid gap-x-14 gap-y-5 md:grid-cols-[1.1fr_0.9fr] md:grid-rows-[auto_auto]">
-          <div className="md:col-start-1 md:row-start-1 md:self-end">
-            <h1 className="text-balance font-serif text-3xl leading-[1.1] text-background sm:text-5xl md:text-6xl">
+    <section
+      id="top"
+      className="glow-field overflow-hidden border-b border-border bg-background"
+    >
+      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 md:px-8 md:pb-24 md:pt-20">
+        <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-x-14">
+          <div className="text-center md:text-left">
+            <h1 className="text-balance text-3xl leading-[1.08] font-bold tracking-[-0.04em] text-foreground sm:text-4xl md:text-5xl">
               {t.hero.headline}
             </h1>
 
-            <p className="mt-3 font-serif text-xl font-semibold text-background md:mt-6 md:text-2xl">
-              {t.hero.name}
+            <p className="mt-4 text-xl font-bold md:text-2xl">
+              <span className="text-gradient-accent">{t.hero.name}</span>
             </p>
-            <p className="mt-0.5 text-base text-surface md:mt-1 md:text-lg">
+            <p className="mt-1 text-base text-muted-foreground md:text-lg">
               {t.hero.qualification}
             </p>
-          </div>
 
-          <div className="md:col-start-1 md:row-start-2 md:self-start">
-            <p className="max-w-md text-pretty text-base text-surface md:text-lg">
+            <p className="mx-auto mt-5 max-w-md text-pretty text-base text-muted-foreground md:mx-0 md:mt-6 md:text-lg">
               {t.hero.support}
             </p>
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-8">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:mt-8 md:justify-start">
               {contact.phone ? (
                 <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
                   <a href={contact.phone.href}>
@@ -39,10 +40,12 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
               ) : null}
             </div>
 
-            <p className="mt-4 text-sm text-surface md:mt-6 md:text-base">{t.hero.meta}</p>
+            <p className="mt-4 text-sm text-muted-foreground md:mt-6 md:text-base">
+              {t.hero.meta}
+            </p>
           </div>
 
-          <div className="w-full md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+          <div className="mx-auto w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px]">
             <HeroPortrait alt={t.hero.portraitAlt} />
           </div>
         </div>
