@@ -91,7 +91,7 @@ function buildStructuredData() {
     ...(contact.email ? { email: contact.email } : {}),
     address: postalAddress,
     worksFor: {
-      "@type": "MedicalClinic",
+      "@type": "Hospital",
       name: hospital.name,
       address: postalAddress,
       ...(hospital.phones[0]

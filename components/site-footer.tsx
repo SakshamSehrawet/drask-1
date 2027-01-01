@@ -32,7 +32,7 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
             </p>
             <p className="mt-3 hidden max-w-sm text-pretty text-base text-panel-foreground/80 md:block">
               {t.footer.emergency}
-              {contact.phone ? ` ${contact.phone.display}.` : "."}
+              {hospital.phones[0] ? ` ${hospital.phones[0].display}.` : "."}
             </p>
           </div>
 
@@ -60,14 +60,19 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
             </h2>
             <ul className="mt-1 flex flex-col text-base text-panel-foreground/80">
               {contact.phone ? (
-                <li>
-                  <a
-                    href={contact.phone.href}
-                    className="inline-flex min-h-11 items-center rounded-md font-semibold text-panel-foreground underline-offset-4 hover:underline"
-                  >
-                    {contact.phone.display}
-                  </a>
-                </li>
+                <>
+                  <li className="pt-2 text-sm text-panel-foreground/80">
+                    {t.contact.doctorNumber}
+                  </li>
+                  <li>
+                    <a
+                      href={contact.phone.href}
+                      className="inline-flex min-h-11 items-center rounded-md font-semibold text-panel-foreground underline-offset-4 hover:underline"
+                    >
+                      {contact.phone.display}
+                    </a>
+                  </li>
+                </>
               ) : null}
               {contact.whatsapp ? (
                 <li>
@@ -90,10 +95,13 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
                   </a>
                 </li>
               ) : null}
-              <li className="pt-2">
+              <li className="pt-3">
                 {hospital.name}
                 <br />
                 {hospital.address}
+              </li>
+              <li className="pt-2 text-sm text-panel-foreground/80">
+                {t.contact.hospitalNumbers}
               </li>
               <li className="flex flex-wrap gap-x-3">
                 {hospital.phones.map((phone) => (

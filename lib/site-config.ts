@@ -83,7 +83,7 @@ const DEFAULT_ADDRESS = hospital.address
 const phoneRaw = cleanEnvValue(raw("PHONE")) || DEFAULT_PHONE
 const whatsappRaw = cleanEnvValue(raw("WHATSAPP"))
 const phone = toPhoneLink(phoneRaw, "tel")
-// WHATSAPP can still be an unconfirmed placeholder; fall back to the clinic phone number.
+// WHATSAPP can still be an unconfirmed placeholder; fall back to the doctor's phone number.
 const whatsapp = toPhoneLink(whatsappRaw, "whatsapp") ?? toPhoneLink(phoneRaw, "whatsapp")
 const email = toEmail(cleanEnvValue(raw("EMAIL")))
 const bookingUrl = toHttpsUrl(cleanEnvValue(raw("BOOKING_URL")))

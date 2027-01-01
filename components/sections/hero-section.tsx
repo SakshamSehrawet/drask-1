@@ -2,6 +2,7 @@ import { Phone } from "lucide-react"
 
 import { HeroPortrait } from "@/components/hero-portrait"
 import { Button } from "@/components/ui/button"
+import { hospital } from "@/lib/content"
 import type { PublicContact } from "@/lib/site-config"
 import type { Dictionary } from "@/lib/translations"
 
@@ -40,8 +41,12 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
               ) : null}
             </div>
 
-            <p className="mt-4 text-sm text-muted-foreground md:mt-6 md:text-base">
-              {t.hero.meta}
+            <p className="mt-2 text-sm text-muted-foreground">
+              {t.contact.doctorNumber}
+            </p>
+
+            <p className="mt-4 text-sm font-semibold text-foreground md:mt-6 md:text-base">
+              {hospital.name} · {t.hero.city}
             </p>
           </div>
 

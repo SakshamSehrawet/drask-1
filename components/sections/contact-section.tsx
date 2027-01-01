@@ -31,28 +31,23 @@ export function ContactSection({
             <dl className="mt-4 flex flex-col gap-4 md:mt-5 md:gap-5">
               {contact.phone ? (
                 <div>
-                  <dt className="text-base text-muted-foreground">{t.actions.callNow}</dt>
-                  <dd className="mt-0.5">
+                  <dt className="text-base text-muted-foreground">{t.contact.doctorNumber}</dt>
+                  <dd className="mt-0.5 flex flex-wrap items-center gap-x-4">
                     <a
                       href={contact.phone.href}
                       className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
                     >
                       {contact.phone.display}
                     </a>
-                  </dd>
-                </div>
-              ) : null}
-              {contact.whatsapp ? (
-                <div>
-                  <dt className="text-base text-muted-foreground">{t.actions.whatsapp}</dt>
-                  <dd className="mt-0.5">
-                    <a
-                      {...externalLinkProps(contact.whatsapp.href)}
-                      className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
-                    >
-                      {contact.whatsapp.display}
-                      <span className="sr-only"> {t.actions.opensInNewTab}</span>
-                    </a>
+                    {contact.whatsapp ? (
+                      <a
+                        {...externalLinkProps(contact.whatsapp.href)}
+                        className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {t.actions.whatsapp}
+                        <span className="sr-only"> {contact.whatsapp.display} {t.actions.opensInNewTab}</span>
+                      </a>
+                    ) : null}
                   </dd>
                 </div>
               ) : null}
@@ -91,7 +86,8 @@ export function ContactSection({
                 <dd className="mt-1 flex flex-col gap-1 text-base text-foreground">
                   <p className="font-semibold">{hospital.name}</p>
                   <address className="not-italic">{hospital.address}</address>
-                  <div className="mt-1 flex flex-col">
+                  <p className="mt-1 text-base text-muted-foreground">{t.contact.hospitalNumbers}</p>
+                  <div className="flex flex-col">
                     {hospital.phones.map((phone) => (
                       <a
                         key={phone.href}

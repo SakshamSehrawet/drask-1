@@ -39,16 +39,28 @@ export function AppointmentsSection({
                 {hospital.address}
               </address>
               {contact.phone ? (
-                <p className="mt-1.5">
-                  <a
-                    href={contact.phone.href}
-                    className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
-                  >
-                    {contact.phone.display}
-                  </a>
-                </p>
+                <div className="mt-3">
+                  <p className="text-base text-muted-foreground">{t.contact.doctorNumber}</p>
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-4">
+                    <a
+                      href={contact.phone.href}
+                      className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {contact.phone.display}
+                    </a>
+                    {contact.whatsapp ? (
+                      <a
+                        {...externalLinkProps(contact.whatsapp.href)}
+                        className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {t.actions.whatsapp}
+                        <span className="sr-only"> {contact.whatsapp.display} {t.actions.opensInNewTab}</span>
+                      </a>
+                    ) : null}
+                  </p>
+                </div>
               ) : null}
-              <p className="mt-3 text-base text-muted-foreground">{t.contact.hospitalPhone}</p>
+              <p className="mt-4 text-base text-muted-foreground">{t.contact.hospitalNumbers}</p>
               <div className="mt-0.5 flex flex-wrap gap-x-4">
                 {hospital.phones.map((phone) => (
                   <a
@@ -108,6 +120,7 @@ export function AppointmentsSection({
                   <a href={contact.phone.href}>
                     <Phone aria-hidden="true" />
                     {t.actions.callNow}
+                    <span className="sr-only"> · {t.contact.doctorNumber}</span>
                   </a>
                 </Button>
               ) : null}

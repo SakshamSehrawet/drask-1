@@ -84,7 +84,7 @@ function OrganDetail({
   className?: string
 }) {
   return (
-    <div className={className}>
+    <div className={cn("flex flex-col", className)}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span
           aria-hidden="true"
@@ -129,7 +129,7 @@ function OrganDetail({
                 key={item.label.en}
                 className="flex items-start gap-2 text-base leading-snug text-foreground"
               >
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <Check aria-hidden="true" className="mt-[3px] size-4 shrink-0 text-primary" />
                 <span>{item.label[locale]}</span>
                 {item.isCancer ? <CancerStar label={labels.cancerTag} /> : null}
               </li>
@@ -138,20 +138,22 @@ function OrganDetail({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-        <Button asChild variant="outline" size="sm">
-          <a href="#appointments">
-            <CalendarCheck aria-hidden="true" className="size-4" />
-            {labels.bookCta}
-          </a>
-        </Button>
+      <div className="mt-auto pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+          <Button asChild variant="outline" size="sm">
+            <a href="#appointments">
+              <CalendarCheck aria-hidden="true" className="size-4" />
+              {labels.bookCta}
+            </a>
+          </Button>
 
-        <div className="flex items-center gap-1">
-          <StepButton label={labels.prevOrgan} onClick={onPrev} direction="prev" />
-          <span aria-hidden="true" className="min-w-12 text-center text-sm tabular-nums text-muted-foreground">
-            {stepLabel}
-          </span>
-          <StepButton label={labels.nextOrgan} onClick={onNext} direction="next" />
+          <div className="flex items-center gap-1">
+            <StepButton label={labels.prevOrgan} onClick={onPrev} direction="prev" />
+            <span aria-hidden="true" className="min-w-12 text-center text-sm tabular-nums text-muted-foreground">
+              {stepLabel}
+            </span>
+            <StepButton label={labels.nextOrgan} onClick={onNext} direction="next" />
+          </div>
         </div>
       </div>
     </div>
@@ -161,7 +163,7 @@ function OrganDetail({
 function CancerStar({ label }: { label: string }) {
   return (
     <>
-      <Star aria-hidden="true" className="mt-1 size-3 shrink-0 text-accent" fill="currentColor" />
+      <Star aria-hidden="true" className="mt-[5px] size-3 shrink-0 text-accent" fill="currentColor" />
       <span className="sr-only">{label}</span>
     </>
   )
@@ -261,39 +263,8 @@ export function TreatmentsExplorer({
 
   return (
     <div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:max-w-sm">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={labels.searchPlaceholder}
-            aria-label={labels.searchLabel}
-            className="h-11 w-full rounded-full border border-border bg-background pr-4 pl-10 text-base text-foreground transition-colors placeholder:text-muted-foreground focus-visible:border-primary"
-          />
-        </div>
-
-        <div
-          role="group"
-          aria-label={labels.filterLabel}
-          className="flex flex-wrap items-center gap-2"
-        >
-          <FilterPill pressed={!cancerOnly} onClick={() => setCancerOnly(false)}>
-            {labels.filterAll}
-          </FilterPill>
-          <FilterPill pressed={cancerOnly} onClick={() => setCancerOnly((value) => !value)}>
-            <Star aria-hidden="true" className="size-3.5" fill="currentColor" />
-            {labels.filterCancer}
-          </FilterPill>
-        </div>
-      </div>
-
-      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-        <div className="card-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24">
+      <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-x-10 lg:gap-y-4">
+        <div className="card-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1">
           <p className="text-pretty px-1 text-sm text-muted-foreground">{labels.diagramHint}</p>
 
           <div className="mt-2">
@@ -319,38 +290,72 @@ export function TreatmentsExplorer({
           </p>
         </div>
 
-        <div>
-          {isFiltered && matchedOrgans.length === 0 ? (
-            <div className="card-surface p-6">
-              <p className="text-xl font-bold tracking-tight text-foreground">{labels.noOrganMatchTitle}</p>
-              <p className="mt-2 text-pretty text-base text-muted-foreground">
-                {labels.noOrganMatchBody}
-              </p>
-              {matchedServices.length > 0 ? (
-                <a
-                  href={`#${OTHER_ID}`}
-                  className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  {labels.jumpToProcedures}
-                </a>
-              ) : null}
-            </div>
-          ) : (
-            <div
-              id={DETAIL_ID}
-              aria-live="polite"
-              className="card-surface hidden p-5 md:p-6 lg:block"
-            >
-              <OrganDetail
-                organ={organ}
-                labels={labels}
-                locale={locale}
-                stepLabel={`${stepIndex + 1} / ${stepList.length}`}
-                onPrev={() => step(-1)}
-                onNext={() => step(1)}
+        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4">
+          <div className="order-first flex flex-col gap-4 lg:order-none">
+            <div className="relative w-full">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={labels.searchPlaceholder}
+                aria-label={labels.searchLabel}
+                className="h-11 w-full rounded-full border border-border bg-background pr-4 pl-10 text-base text-foreground transition-colors placeholder:text-muted-foreground focus-visible:border-primary"
               />
             </div>
-          )}
+
+            <div
+              role="group"
+              aria-label={labels.filterLabel}
+              className="flex flex-wrap items-center gap-2"
+            >
+              <FilterPill pressed={!cancerOnly} onClick={() => setCancerOnly(false)}>
+                {labels.filterAll}
+              </FilterPill>
+              <FilterPill pressed={cancerOnly} onClick={() => setCancerOnly((value) => !value)}>
+                <Star aria-hidden="true" className="size-3.5" fill="currentColor" />
+                {labels.filterCancer}
+              </FilterPill>
+            </div>
+          </div>
+
+          <div className="lg:flex lg:flex-1 lg:flex-col">
+            {isFiltered && matchedOrgans.length === 0 ? (
+              <div className="card-surface p-6">
+                <p className="text-xl font-bold tracking-tight text-foreground">{labels.noOrganMatchTitle}</p>
+                <p className="mt-2 text-pretty text-base text-muted-foreground">
+                  {labels.noOrganMatchBody}
+                </p>
+                {matchedServices.length > 0 ? (
+                  <a
+                    href={`#${OTHER_ID}`}
+                    className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {labels.jumpToProcedures}
+                  </a>
+                ) : null}
+              </div>
+            ) : (
+              <div
+                id={DETAIL_ID}
+                aria-live="polite"
+                className="card-surface hidden p-5 md:p-6 lg:flex lg:flex-1 lg:flex-col"
+              >
+                <OrganDetail
+                  organ={organ}
+                  labels={labels}
+                  locale={locale}
+                  stepLabel={`${stepIndex + 1} / ${stepList.length}`}
+                  onPrev={() => step(-1)}
+                  onNext={() => step(1)}
+                  className="h-full"
+                />
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
