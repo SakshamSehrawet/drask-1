@@ -76,7 +76,7 @@ export function AppointmentsSection({
                 <p className="mt-0.5">
                   <a
                     href={`mailto:${hospital.email}`}
-                    className="break-all rounded-full text-base font-semibold text-primary underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 w-fit max-w-full items-center break-all rounded-full text-base font-semibold text-primary underline-offset-4 hover:underline"
                   >
                     {hospital.email}
                   </a>
@@ -86,7 +86,7 @@ export function AppointmentsSection({
                 <p className="mt-1">
                   <a
                     href={`mailto:${contact.email}`}
-                    className="break-all rounded-full text-base text-primary underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 w-fit max-w-full items-center break-all rounded-full text-base text-primary underline-offset-4 hover:underline"
                   >
                     {contact.email}
                   </a>

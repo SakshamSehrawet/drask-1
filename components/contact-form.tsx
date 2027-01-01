@@ -50,6 +50,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle")
   const [formError, setFormError] = useState<"sendFailed" | "notConfigured" | null>(null)
   const statusRef = useRef<HTMLDivElement>(null)
+  const errorRef = useRef<HTMLDivElement>(null)
   const honeypotRef = useRef<HTMLInputElement>(null)
 
   const errorText = (code: InquiryErrorCode) => t.contact.errors[code]
@@ -125,9 +126,11 @@ export function ContactForm() {
         setStatus("error")
         setErrors(result.fields ?? {})
         setFormError(result.formError ?? "sendFailed")
+        requestAnimationFrame(() => errorRef.current?.focus())
       } catch {
         setStatus("error")
         setFormError("sendFailed")
+        requestAnimationFrame(() => errorRef.current?.focus())
       }
     })()
   }
@@ -149,7 +152,7 @@ export function ContactForm() {
         {text}
         {optional ? (
           <span className="text-sm font-normal text-muted-foreground">
-            ({t.contact.form.optional})
+            {` (${t.contact.form.optional})`}
           </span>
         ) : null}
       </Label>
@@ -180,7 +183,12 @@ export function ContactForm() {
         ) : null}
 
         {status === "error" && formError ? (
-          <div role="alert" className="rounded-lg border border-danger/50 bg-background p-4">
+          <div
+            ref={errorRef}
+            tabIndex={-1}
+            role="alert"
+            className="rounded-lg border border-danger/50 bg-background p-4 outline-none"
+          >
             <p className="font-semibold text-danger">{t.contact.form.errorTitle}</p>
             <p className="mt-1 text-base text-foreground">{errorText(formError)}</p>
           </div>

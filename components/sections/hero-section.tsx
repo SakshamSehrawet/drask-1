@@ -14,7 +14,7 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
     >
       <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 md:px-8 md:pb-24 md:pt-20">
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-x-14">
-          <div className="text-center md:text-left">
+          <div className="min-w-0 text-center md:text-left">
             <h1 className="text-balance text-3xl leading-[1.08] font-bold tracking-[-0.04em] text-foreground sm:text-4xl md:text-5xl">
               {t.hero.headline}
             </h1>
@@ -32,10 +32,16 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:mt-8 md:justify-start">
               {contact.phone ? (
-                <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
+                <Button
+                  asChild
+                  variant="accent"
+                  size="lg"
+                  className="h-auto min-h-12 w-full flex-wrap px-4 py-2.5 whitespace-normal sm:w-auto sm:flex-nowrap sm:px-7"
+                >
                   <a href={contact.phone.href}>
                     <Phone aria-hidden="true" />
-                    {t.actions.callNow} · {contact.phone.display}
+                    <span className="whitespace-nowrap">{t.actions.callNow} ·</span>
+                    <span className="whitespace-nowrap">{contact.phone.display}</span>
                   </a>
                 </Button>
               ) : null}
@@ -46,7 +52,7 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
             </p>
           </div>
 
-          <div className="mx-auto w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px]">
+          <div className="mx-auto w-full min-w-0 max-w-[300px] sm:max-w-[360px] md:max-w-[420px]">
             <HeroPortrait alt={t.hero.portraitAlt} />
           </div>
         </div>

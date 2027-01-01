@@ -113,10 +113,16 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
 
                 <div className="mt-6 flex flex-col gap-3 pb-6">
                   {contact.phone ? (
-                    <Button asChild variant="accent" size="lg">
+                    <Button
+                      asChild
+                      variant="accent"
+                      size="lg"
+                      className="h-auto min-h-12 flex-wrap px-4 py-2.5 whitespace-normal"
+                    >
                       <a href={contact.phone.href}>
                         <Phone aria-hidden="true" />
-                        {t.actions.callNow} · {contact.phone.display}
+                        <span className="whitespace-nowrap">{t.actions.callNow} ·</span>
+                        <span className="whitespace-nowrap">{contact.phone.display}</span>
                       </a>
                     </Button>
                   ) : null}

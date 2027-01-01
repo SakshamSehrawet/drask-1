@@ -51,6 +51,7 @@ export function PublicationsList({ items }: { items: Publication[] }) {
             aria-expanded={expanded}
             aria-controls="publications-list"
             onClick={() => setExpanded((value) => !value)}
+            className="h-auto min-h-11 max-w-full px-5 py-2.5 whitespace-normal"
           >
             {expanded ? t.publications.showFewer : `${t.publications.viewAll} (${items.length})`}
             <ChevronDown

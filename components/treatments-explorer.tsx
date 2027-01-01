@@ -73,6 +73,7 @@ function OrganDetail({
   stepLabel,
   onPrev,
   onNext,
+  onBookAppointment,
   className,
 }: {
   organ: OrganContent
@@ -81,6 +82,7 @@ function OrganDetail({
   stepLabel: string
   onPrev: () => void
   onNext: () => void
+  onBookAppointment?: () => void
   className?: string
 }) {
   return (
@@ -141,7 +143,7 @@ function OrganDetail({
       <div className="mt-auto pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <Button asChild variant="outline" size="sm">
-            <a href="#appointments">
+            <a href="#appointments" onClick={onBookAppointment}>
               <CalendarCheck aria-hidden="true" className="size-4" />
               {labels.bookCta}
             </a>
@@ -386,7 +388,7 @@ export function TreatmentsExplorer({
                   service.isCancer ? "border-l-accent" : "border-l-primary",
                 )}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                   <h4 className="text-xl leading-snug font-bold tracking-tight text-foreground">
                     {service.title[locale]}
                   </h4>
@@ -427,6 +429,7 @@ export function TreatmentsExplorer({
             stepLabel={`${stepIndex + 1} / ${stepList.length}`}
             onPrev={() => step(-1)}
             onNext={() => step(1)}
+            onBookAppointment={() => setSheetOpen(false)}
             className="-mt-1"
           />
         </DrawerContent>
