@@ -19,7 +19,7 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
   return (
     <footer className="on-teal bg-panel-strong pt-0 pb-[calc(env(safe-area-inset-bottom)+5.5rem)] text-panel-foreground md:pb-0">
       <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8 md:py-16">
-        <div className="grid gap-8 md:grid-cols-[1.2fr_0.7fr_1fr] md:gap-10">
+        <div className="grid gap-8 md:grid-cols-3 md:gap-10">
           <div>
             <p className="text-2xl font-bold tracking-[-0.03em] text-panel-foreground">
               {t.hero.name}

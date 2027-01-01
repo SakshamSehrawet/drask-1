@@ -23,7 +23,10 @@ export function AboutSection({ t }: { t: Dictionary }) {
             <div className="flex max-w-2xl flex-col gap-4">
               <p className="text-pretty text-lg text-foreground">{lead}</p>
 
-              <div id={moreId} hidden={!expanded} className="flex flex-col gap-4">
+              <div
+                id={moreId}
+                className={`${expanded ? "flex" : "hidden md:flex"} flex-col gap-4`}
+              >
                 {rest.map((paragraph, index) => (
                   <p key={index} className="text-pretty text-lg text-foreground">
                     {paragraph}
@@ -38,7 +41,7 @@ export function AboutSection({ t }: { t: Dictionary }) {
                 aria-expanded={expanded}
                 aria-controls={moreId}
                 onClick={() => setExpanded((open) => !open)}
-                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary underline-offset-4 hover:underline"
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary underline-offset-4 hover:underline md:hidden"
               >
                 {expanded ? t.about.readLess : t.about.readMore}
                 <ChevronDown
