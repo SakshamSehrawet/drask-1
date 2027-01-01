@@ -20,14 +20,14 @@ export function PublicationsList({ items }: { items: Publication[] }) {
       <ol id="publications-list" className="divide-y divide-border border-y border-border">
         {visible.map((item) => (
           <li key={item.href} className="grid gap-1 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-6">
-            <span className="text-base font-semibold text-teal">{item.year}</span>
+            <span className="text-base font-bold text-primary">{item.year}</span>
             <div>
-              <h3 className="text-pretty font-serif text-lg font-semibold leading-snug text-foreground">
+              <h3 className="text-pretty text-lg leading-snug font-semibold text-foreground">
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-sm underline-offset-4 hover:text-teal hover:underline"
+                  className="rounded-sm underline-offset-4 hover:text-primary hover:underline"
                 >
                   {item.title}
                   <ExternalLink
@@ -51,6 +51,7 @@ export function PublicationsList({ items }: { items: Publication[] }) {
             aria-expanded={expanded}
             aria-controls="publications-list"
             onClick={() => setExpanded((value) => !value)}
+            className="h-auto min-h-11 max-w-full px-5 py-2.5 whitespace-normal"
           >
             {expanded ? t.publications.showFewer : `${t.publications.viewAll} (${items.length})`}
             <ChevronDown

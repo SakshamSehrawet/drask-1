@@ -38,8 +38,8 @@ const FIELD_ORDER: Record<InquiryType, InquiryField[]> = {
   hospital: ["hospitalName", "phone", "email", "message", "consent"],
 }
 
-const INPUT_CLASS = "h-12 text-base md:text-base"
-const TEXTAREA_CLASS = "min-h-32 text-base md:text-base"
+const INPUT_CLASS = "h-11 text-base md:h-12 md:text-base"
+const TEXTAREA_CLASS = "min-h-24 text-base md:min-h-32 md:text-base"
 
 export function ContactForm() {
   const { t } = useLocale()
@@ -50,6 +50,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle")
   const [formError, setFormError] = useState<"sendFailed" | "notConfigured" | null>(null)
   const statusRef = useRef<HTMLDivElement>(null)
+  const errorRef = useRef<HTMLDivElement>(null)
   const honeypotRef = useRef<HTMLInputElement>(null)
 
   const errorText = (code: InquiryErrorCode) => t.contact.errors[code]
@@ -125,9 +126,11 @@ export function ContactForm() {
         setStatus("error")
         setErrors(result.fields ?? {})
         setFormError(result.formError ?? "sendFailed")
+        requestAnimationFrame(() => errorRef.current?.focus())
       } catch {
         setStatus("error")
         setFormError("sendFailed")
+        requestAnimationFrame(() => errorRef.current?.focus())
       }
     })()
   }
@@ -149,7 +152,7 @@ export function ContactForm() {
         {text}
         {optional ? (
           <span className="text-sm font-normal text-muted-foreground">
-            ({t.contact.form.optional})
+            {` (${t.contact.form.optional})`}
           </span>
         ) : null}
       </Label>
@@ -160,16 +163,16 @@ export function ContactForm() {
       <form
         noValidate
         onSubmit={(event) => handleSubmit(event, type)}
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4 md:gap-5"
       >
         {status === "success" ? (
           <div
             ref={statusRef}
             tabIndex={-1}
             role="status"
-            className="flex items-start gap-3 rounded-lg border border-teal/50 bg-background p-4"
+            className="flex items-start gap-3 rounded-lg border border-primary/50 bg-background p-4"
           >
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal" />
+            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             <div>
               <p className="font-semibold text-foreground">{t.contact.form.successTitle}</p>
               <p className="mt-1 text-base text-muted-foreground">
@@ -180,7 +183,12 @@ export function ContactForm() {
         ) : null}
 
         {status === "error" && formError ? (
-          <div role="alert" className="rounded-lg border border-danger/50 bg-background p-4">
+          <div
+            ref={errorRef}
+            tabIndex={-1}
+            role="alert"
+            className="rounded-lg border border-danger/50 bg-background p-4 outline-none"
+          >
             <p className="font-semibold text-danger">{t.contact.form.errorTitle}</p>
             <p className="mt-1 text-base text-foreground">{errorText(formError)}</p>
           </div>
@@ -322,11 +330,11 @@ export function ContactForm() {
               }}
               aria-invalid={invalid("consent")}
               aria-describedby={describedBy("consent")}
-              className="mt-1 size-5 border-input"
+              className="mt-2.5 size-6 border-input"
             />
             <Label
               htmlFor={fieldId("consent")}
-              className="text-base font-normal leading-relaxed text-foreground"
+              className="inline-flex min-h-11 items-center text-base font-normal leading-relaxed text-foreground"
             >
               {t.contact.form.consent}
             </Label>
@@ -370,20 +378,24 @@ export function ContactForm() {
   }
 
   return (
-    <Tabs value={tab} onValueChange={changeTab} className="gap-6">
+    <Tabs
+      value={tab}
+      onValueChange={changeTab}
+      className="gap-4 rounded-lg border border-border bg-card p-5 text-card-foreground shadow-2xs md:gap-6 md:p-6"
+    >
       <TabsList
         aria-label={t.contact.tabsLabel}
-        className="h-auto w-full justify-start gap-1 rounded-lg border border-border bg-background p-1"
+        className="h-auto w-full justify-start gap-1 rounded-full border border-border bg-background p-1"
       >
         <TabsTrigger
           value="patient"
-          className="min-h-11 flex-1 px-4 text-base font-semibold data-[state=active]:bg-teal data-[state=active]:text-background data-[state=active]:shadow-none"
+          className="min-h-11 flex-1 rounded-full px-4 text-base font-semibold text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
         >
           {t.contact.tabs.patients}
         </TabsTrigger>
         <TabsTrigger
           value="hospital"
-          className="min-h-11 flex-1 px-4 text-base font-semibold data-[state=active]:bg-teal data-[state=active]:text-background data-[state=active]:shadow-none"
+          className="min-h-11 flex-1 rounded-full px-4 text-base font-semibold text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
         >
           {t.contact.tabs.hospitals}
         </TabsTrigger>

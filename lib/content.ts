@@ -3,12 +3,19 @@ export const doctor = {
 }
 
 export const hospital = {
-  name: "Shanti Devi GI Institute & Advanced Endoscopy Centre",
-  city: "Hisar, Haryana, India",
+  name: "Ravindra Hospital",
+  address: "Jindal Road, New Model Town, Hisar, Haryana 125005",
+  city: "Hisar, Haryana 125005",
+  email: "info@ravindrahospital.org",
+  phones: [
+    { display: "+91 9996023463", href: "tel:+919996023463" },
+    { display: "+91 7206323463", href: "tel:+917206323463" },
+    { display: "+91 9896445140", href: "tel:+919896445140" },
+  ],
   mapEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3484.838232501843!2d75.73226851274117!3d29.139961475288878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3912336788cf39d5%3A0xb5db067c72ec0d05!2sDr%20Anoop%20singh%20khod%20-%20Best%20gastrosurgeon%20in%20Hisar%2C%20Best%20GI%20oncosurgeon%20in%20Hisar!5e0!3m2!1sen!2sin!4v1766749792934!5m2!1sen!2sin",
+    "https://www.google.com/maps?q=Ravindra+Hospital%2C+Jindal+Road%2C+New+Model+Town%2C+Hisar%2C+Haryana+125005&output=embed",
   directionsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=29.139961475288878%2C75.73226851274117",
+    "https://www.google.com/maps/dir/?api=1&destination=Ravindra+Hospital%2C+Jindal+Road%2C+New+Model+Town%2C+Hisar%2C+Haryana+125005",
 }
 
 export const education = [

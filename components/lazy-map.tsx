@@ -36,7 +36,7 @@ export function LazyMap({ src, title, loadingLabel }: LazyMapProps) {
   return (
     <div
       ref={containerRef}
-      className="relative h-full min-h-[320px] overflow-hidden rounded-lg border border-border bg-surface md:min-h-[420px]"
+      className="relative h-full min-h-[320px] overflow-hidden rounded-lg border border-border bg-surface shadow-2xs md:min-h-[420px]"
     >
       {visible ? (
         <iframe

@@ -5,11 +5,12 @@ import { FiguresSection } from "@/components/sections/figures-section"
 import { GallerySection } from "@/components/sections/gallery-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { PublicationsSection } from "@/components/sections/publications-section"
+import { SocialFollowSection } from "@/components/sections/social-follow-section"
 import { TreatmentsSection } from "@/components/sections/treatments-section"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { getServerDictionary } from "@/lib/i18n"
-import { contact } from "@/lib/site-config"
+import { contact, social } from "@/lib/site-config"
 
 export default async function HomePage() {
   const { t } = await getServerDictionary()
@@ -26,6 +27,7 @@ export default async function HomePage() {
         <GallerySection t={t} />
         <PublicationsSection t={t} />
         <ContactSection t={t} contact={contact} />
+        <SocialFollowSection t={t} social={social} />
       </main>
       <SiteFooter t={t} contact={contact} />
     </>

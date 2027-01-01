@@ -1,66 +1,135 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* The site is always light; tie dark: variants to a class that is never set. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  /* Palette: white, pale surface, deep teal, ink, secondary ink, accent orange */
+/*
+ * Surgical palette: sterile white, scrub teal, iodine accent.
+ * Every token below is overridden in `.dark`, so `bg-background`, `text-foreground`
+ * and friends flip with the theme without touching component code.
+ */
+@theme {
   --color-background: #ffffff;
-  --color-surface: #f3f8f8;
-  --color-foreground: #14232b;
-  --color-muted: #f3f8f8;
-  --color-muted-foreground: #4a5d66;
+  --color-surface: #f2f8f8;
+  --color-foreground: #0c1c21;
+  --color-muted: #f2f8f8;
+  --color-muted-foreground: #4f646b;
   --color-primary: #0b4f5c;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #f3f8f8;
-  --color-secondary-foreground: #14232b;
+  --color-secondary: #f2f8f8;
+  --color-secondary-foreground: #0c1c21;
   --color-teal: #0b4f5c;
   --color-teal-dark: #083c46;
-  --color-accent: #b45309;
+  --color-teal-light: #17798a;
+  --color-teal-glow: #68cbd9;
+  --color-navy: #293144;
+  --color-accent: #b0500b;
   --color-accent-hover: #92400e;
   --color-accent-foreground: #ffffff;
+  /* Amber tint for accents that sit on the deep teal panels */
+  --color-accent-soft: #f6d9a6;
   --color-destructive: #b42318;
   --color-danger: #b42318;
-  --color-border: #d5e0e2;
-  --color-input: #7c9197;
+  --color-border: #d8e4e5;
+  --color-input: #8aa0a5;
   --color-ring: #0b4f5c;
   --color-whatsapp: #128c7e;
   --color-whatsapp-hover: #0e6f64;
   --color-whatsapp-foreground: #ffffff;
   --color-card: #ffffff;
-  --color-card-foreground: #14232b;
+  --color-card-foreground: #0c1c21;
   --color-popover: #ffffff;
-  --color-popover-foreground: #14232b;
+  --color-popover-foreground: #0c1c21;
+  /* Deep scrub-teal panels (social band, footer) stay dark in both themes */
+  --color-panel: #0b4f5c;
+  --color-panel-strong: #083c46;
+  --color-panel-foreground: #eff7f8;
+  /* Light box behind the exported anatomical illustration */
+  --color-plate: #ffffff;
 
-  --font-sans: var(--font-source-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-serif: var(--font-source-serif), var(--font-noto-devanagari), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.5;
-  --text-base: 1.0625rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
   --text-base--line-height: 1.65;
-  --text-lg: 1.1875rem;
+  --text-lg: 1.125rem;
   --text-lg--line-height: 1.6;
-  --text-xl: 1.4375rem;
-  --text-xl--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
   --text-2xl: 1.75rem;
-  --text-2xl--line-height: 1.3;
-  --text-3xl: 2rem;
-  --text-3xl--line-height: 1.25;
-  --text-4xl: 2.5rem;
-  --text-4xl--line-height: 1.15;
-  --text-5xl: 3rem;
-  --text-5xl--line-height: 1.1;
-  --text-6xl: 3.75rem;
-  --text-6xl--line-height: 1.05;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.08;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 4.25rem;
+  --text-6xl--line-height: 1;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --color-background: #071315;
+  --color-surface: #0a1c1f;
+  --color-foreground: #e7f2f1;
+  --color-muted: #0a1c1f;
+  --color-muted-foreground: #93abb0;
+  --color-primary: #6fd0dc;
+  --color-primary-foreground: #04222a;
+  --color-secondary: #0d2226;
+  --color-secondary-foreground: #e7f2f1;
+  --color-teal: #6fd0dc;
+  --color-teal-dark: #9be6ef;
+  --color-teal-light: #8adbe6;
+  --color-teal-glow: #9be6ef;
+  --color-navy: #0d2226;
+  --color-accent: #f2a869;
+  --color-accent-hover: #f7bb85;
+  --color-accent-foreground: #221004;
+  --color-accent-soft: #f6d9a6;
+  --color-destructive: #f08a7f;
+  --color-danger: #f08a7f;
+  --color-border: #1b353a;
+  --color-input: #5f7b80;
+  --color-ring: #6fd0dc;
+  --color-whatsapp: #1aa392;
+  --color-whatsapp-hover: #21b8a5;
+  --color-whatsapp-foreground: #04211d;
+  --color-card: #0d2226;
+  --color-card-foreground: #e7f2f1;
+  --color-popover: #0d2226;
+  --color-popover-foreground: #e7f2f1;
+  --color-panel: #0d3d47;
+  --color-panel-strong: #0a2e36;
+  --color-panel-foreground: #eff7f8;
+  --color-plate: #eef5f5;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
   }
 
   body {
@@ -70,32 +139,85 @@
     font-size: var(--text-base);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
   ::selection {
-    background-color: var(--color-teal);
-    color: #ffffff;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-teal);
+    outline: 3px solid var(--color-ring);
     outline-offset: 2px;
   }
 }
 
-/* Kept outside layers so it wins over utility outline/ring resets on the teal sections */
+/* The highlighted words of a heading, fading like the template's name treatment. */
+@utility text-gradient-accent {
+  background-image: linear-gradient(
+    to right,
+    var(--color-teal) 0%,
+    color-mix(in srgb, var(--color-teal) 58%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft radial wash behind a hero, built from the scrub teal and iodine accents. */
+@utility glow-field {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-field::before {
+  content: "";
+  position: absolute;
+  inset: -25% -10% auto -10%;
+  z-index: -1;
+  height: 125%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      42rem 26rem at 14% 18%,
+      color-mix(in srgb, var(--color-teal-glow) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 24rem at 86% 76%,
+      color-mix(in srgb, var(--color-accent) 11%, transparent),
+      transparent 72%
+    );
+}
+
+.dark .glow-field::before {
+  opacity: 0.42;
+}
+
+/* Hairline card with the template's tiny lift and optional accent edge. */
+@utility card-surface {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+}
+
+/* Kept outside layers so it wins over utility outline/ring resets on the teal panels */
 .on-teal :focus-visible {
-  outline-color: var(--color-background);
+  outline-color: var(--color-panel-foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,128 +232,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Digestive-system schematic: each organ group is a button (see components/digestive-diagram.tsx) */
-.diagram-torso {
-  fill: var(--color-surface);
-  stroke: var(--color-border);
-  stroke-width: 1.5;
-}
-
-.organ-context {
-  fill: color-mix(in srgb, var(--color-teal) 7%, var(--color-background));
-  stroke: color-mix(in srgb, var(--color-teal) 38%, var(--color-background));
-  stroke-width: 1.5;
-}
-
-.organ-context-line {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-teal) 32%, var(--color-background));
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-[data-organ] {
-  cursor: pointer;
-  outline: none;
-  transition: opacity 150ms ease;
-}
-
-[data-organ] .organ-fill {
-  fill: color-mix(in srgb, var(--color-teal) 15%, var(--color-background));
-  stroke: var(--color-teal);
-  stroke-width: 2;
-  transition: fill 150ms ease;
-}
-
-[data-organ] .organ-tube {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-teal) 30%, var(--color-background));
-  stroke-width: 16;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 150ms ease;
-}
-
-[data-organ] .organ-tube-sm {
-  stroke-width: 11;
-}
-
-[data-organ] .organ-line {
-  fill: none;
-  stroke: var(--color-teal);
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.55;
-}
-
-[data-organ] .organ-dash {
-  stroke-width: 3;
-  stroke-dasharray: 1 11;
-}
-
-[data-organ] .organ-hit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 30;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: stroke;
-}
-
-[data-organ] .organ-hit-sm {
-  stroke-width: 26;
-}
-
-[data-organ] .organ-hit-fill {
-  fill: none;
-  pointer-events: fill;
-}
-
-[data-organ]:hover .organ-fill {
-  fill: color-mix(in srgb, var(--color-teal) 28%, var(--color-background));
-}
-
-[data-organ]:hover .organ-tube {
-  stroke: color-mix(in srgb, var(--color-teal) 48%, var(--color-background));
-}
-
-[data-organ][aria-pressed="true"] .organ-fill {
-  fill: var(--color-teal);
-}
-
-[data-organ][aria-pressed="true"] .organ-tube {
-  stroke: var(--color-teal);
-}
-
-[data-organ][aria-pressed="true"] .organ-line {
-  stroke: var(--color-background);
-  opacity: 0.8;
-}
-
-[data-organ][aria-pressed="true"] {
-  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-teal) 32%, transparent));
-}
-
-[data-organ]:focus-visible {
-  filter: drop-shadow(0 0 3px var(--color-teal));
-}
-
-/* Fade the organs that are not selected, restoring full contrast on hover or focus. */
-.digestive-diagram[data-selection]:not([data-selection="none"])
-  [data-organ]:not([aria-pressed="true"]) {
-  opacity: 0.6;
-}
-
-.digestive-diagram[data-selection]:not([data-selection="none"])
-  [data-organ]:not([aria-pressed="true"]):hover,
-.digestive-diagram[data-selection]:not([data-selection="none"])
-  [data-organ]:not([aria-pressed="true"]):focus-visible {
-  opacity: 1;
-}
-
-[data-organ]:focus-visible .organ-fill {
-  stroke: var(--color-foreground);
-  stroke-width: 3;
 }

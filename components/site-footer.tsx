@@ -17,31 +17,35 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
   ]
 
   return (
-    <footer className="on-teal bg-teal pb-28 text-background md:pb-0">
-      <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_0.7fr_1fr]">
+    <footer className="on-teal bg-panel-strong pt-0 pb-[calc(env(safe-area-inset-bottom)+5.5rem)] text-panel-foreground md:pb-0">
+      <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8 md:py-16">
+        <div className="grid gap-8 md:grid-cols-3 md:gap-10">
           <div>
-            <p className="font-serif text-2xl font-semibold text-background">{t.hero.name}</p>
-            <p className="mt-1 text-base text-surface">{t.hero.qualification}</p>
-            <p className="mt-4 max-w-sm text-pretty text-base text-surface">
+            <p className="text-2xl font-bold tracking-[-0.03em] text-panel-foreground">
+              {t.hero.name}
+            </p>
+            <p className="mt-1 hidden text-base text-panel-foreground/80 md:block">
+              {t.hero.qualification}
+            </p>
+            <p className="mt-4 max-w-sm text-pretty text-base text-panel-foreground/80">
               {t.footer.disclaimer}
             </p>
-            <p className="mt-3 max-w-sm text-pretty text-base text-surface">
+            <p className="mt-3 hidden max-w-sm text-pretty text-base text-panel-foreground/80 md:block">
               {t.footer.emergency}
-              {contact.phone ? ` ${contact.phone.display}.` : "."}
+              {hospital.phones[0] ? ` ${hospital.phones[0].display}.` : "."}
             </p>
           </div>
 
           <nav aria-label={t.footer.explore}>
-            <h2 className="font-serif text-lg font-semibold text-background">
+            <h2 className="hidden text-lg font-semibold text-panel-foreground md:block">
               {t.footer.explore}
             </h2>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="flex flex-wrap gap-x-5 md:mt-3 md:flex-col md:gap-2">
               {links.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="rounded-md text-base text-surface underline-offset-4 hover:text-background hover:underline"
+                    className="inline-flex min-h-11 min-w-11 items-center rounded-md text-base text-panel-foreground/80 underline-offset-4 hover:text-panel-foreground hover:underline"
                   >
                     {link.label}
                   </a>
@@ -50,26 +54,31 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
             </ul>
           </nav>
 
-          <div>
-            <h2 className="font-serif text-lg font-semibold text-background">
+          <div className="hidden md:block">
+            <h2 className="text-lg font-semibold text-panel-foreground">
               {t.footer.contactHeading}
             </h2>
-            <ul className="mt-3 flex flex-col gap-2 text-base text-surface">
+            <ul className="mt-1 flex flex-col text-base text-panel-foreground/80">
               {contact.phone ? (
-                <li>
-                  <a
-                    href={contact.phone.href}
-                    className="rounded-md font-semibold text-background underline-offset-4 hover:underline"
-                  >
-                    {contact.phone.display}
-                  </a>
-                </li>
+                <>
+                  <li className="pt-2 text-sm text-panel-foreground/80">
+                    {t.contact.doctorNumber}
+                  </li>
+                  <li>
+                    <a
+                      href={contact.phone.href}
+                      className="inline-flex min-h-11 items-center rounded-md font-semibold text-panel-foreground underline-offset-4 hover:underline"
+                    >
+                      {contact.phone.display}
+                    </a>
+                  </li>
+                </>
               ) : null}
               {contact.whatsapp ? (
                 <li>
                   <a
                     {...externalLinkProps(contact.whatsapp.href)}
-                    className="rounded-md underline-offset-4 hover:text-background hover:underline"
+                    className="inline-flex min-h-11 items-center rounded-md underline-offset-4 hover:text-panel-foreground hover:underline"
                   >
                     {t.actions.whatsapp}
                     <span className="sr-only"> {t.actions.opensInNewTab}</span>
@@ -80,23 +89,47 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="break-all rounded-md underline-offset-4 hover:text-background hover:underline"
+                    className="inline-flex min-h-11 items-center break-all rounded-md underline-offset-4 hover:text-panel-foreground hover:underline"
                   >
                     {contact.email}
                   </a>
                 </li>
               ) : null}
-              <li>
+              <li className="pt-3">
                 {hospital.name}
                 <br />
-                {contact.address ?? hospital.city}
+                {hospital.address}
               </li>
+              <li className="pt-2 text-sm text-panel-foreground/80">
+                {t.contact.hospitalNumbers}
+              </li>
+              <li className="flex flex-wrap gap-x-3">
+                {hospital.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="inline-flex min-h-11 items-center rounded-md underline-offset-4 hover:text-panel-foreground hover:underline"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </li>
+              {hospital.email ? (
+                <li>
+                  <a
+                    href={`mailto:${hospital.email}`}
+                    className="inline-flex min-h-11 items-center break-all rounded-md underline-offset-4 hover:text-panel-foreground hover:underline"
+                  >
+                    {hospital.email}
+                  </a>
+                </li>
+              ) : null}
             </ul>
 
-            <h2 className="mt-6 font-serif text-lg font-semibold text-background">
+            <h2 className="mt-6 text-lg font-semibold text-panel-foreground">
               {t.footer.hoursHeading}
             </h2>
-            <p className="mt-2 text-base text-surface">
+            <p className="mt-2 text-base text-panel-foreground/80">
               {t.appointments.weekdays}: {t.appointments.weekdayHours}
               <br />
               {t.appointments.sunday}: {t.appointments.sundayHours}
@@ -104,13 +137,13 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-background/25 pt-6 text-sm text-surface sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-panel-foreground/20 pt-6 text-sm text-panel-foreground/80 sm:flex-row sm:items-center sm:justify-between md:mt-10">
           <p>
             © {year} {t.footer.rights}
           </p>
           <a
             href="#top"
-            className="inline-flex w-fit items-center gap-1.5 rounded-md font-semibold text-surface underline-offset-4 hover:text-background hover:underline"
+            className="hidden min-h-11 w-fit items-center gap-1.5 rounded-md font-semibold text-panel-foreground/80 underline-offset-4 hover:text-panel-foreground hover:underline md:inline-flex"
           >
             <ArrowUp aria-hidden="true" className="size-4" />
             {t.actions.backToTop}

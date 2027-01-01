@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -8,6 +9,10 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+  },
+  // The treatments section reads these two files at request time.
+  outputFileTracingIncludes: {
+    "/*": ["./content/gi-organ-master-content.md", "./public/digestive-system-diagram.svg"],
   },
   async headers() {
     return [

@@ -1,29 +1,20 @@
 import type { ReactNode } from "react"
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import {
-  Noto_Sans_Devanagari,
-  Source_Sans_3,
-  Source_Serif_4,
-} from "next/font/google"
+import { JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google"
 
 import "./globals.css"
 import { LocaleProvider } from "@/components/locale-provider"
 import { MobileActionBar } from "@/components/mobile-action-bar"
+import { ThemeProvider } from "@/components/theme-provider"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { doctor, education, hospital, profilePhoto } from "@/lib/content"
 import { getServerDictionary } from "@/lib/i18n"
 import { contact, siteOrigin } from "@/lib/site-config"
 
-const sourceSerif = Source_Serif_4({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-source-serif",
-  display: "swap",
-})
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-source-sans",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 })
 
@@ -72,7 +63,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b4f5c",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#071315" },
+  ],
 }
 
 function buildStructuredData() {
@@ -97,12 +91,13 @@ function buildStructuredData() {
     ...(contact.email ? { email: contact.email } : {}),
     address: postalAddress,
     worksFor: {
-      "@type": "MedicalClinic",
+      "@type": "Hospital",
       name: hospital.name,
       address: postalAddress,
-      ...(contact.phone
-        ? { telephone: contact.phone.href.replace("tel:", "") }
+      ...(hospital.phones[0]
+        ? { telephone: hospital.phones[0].href.replace("tel:", "") }
         : {}),
+      ...(hospital.email ? { email: hospital.email } : {}),
     },
     alumniOf: education.map((item) => ({
       "@type": "EducationalOrganization",
@@ -145,20 +140,23 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang={locale}
-      className={`${sourceSerif.variable} ${sourceSans.variable} ${notoDevanagari.variable} bg-background`}
+      suppressHydrationWarning
+      className={`${jetbrainsMono.variable} ${notoDevanagari.variable} bg-background`}
     >
       <body className="font-sans antialiased">
-        <LocaleProvider initialLocale={locale}>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"
-          >
-            {t.meta.skipToContent}
-          </a>
-          {children}
-          <MobileActionBar contact={contact} />
-          <WhatsAppFloat contact={contact} />
-        </LocaleProvider>
+        <ThemeProvider>
+          <LocaleProvider initialLocale={locale}>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"
+            >
+              {t.meta.skipToContent}
+            </a>
+            {children}
+            <MobileActionBar contact={contact} />
+            <WhatsAppFloat contact={contact} />
+          </LocaleProvider>
+        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredData }}
